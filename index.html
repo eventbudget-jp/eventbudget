@@ -39,7 +39,7 @@ td input{min-width:65px;padding:8px}.itemname{min-width:100px}
 <div class="metric"><small>1人あたり</small><strong id="perPerson">¥0</strong></div>
 <div class="metric"><small>予算残額</small><strong id="remaining">¥0</strong></div>
 </div><p id="warning"></p></section>
-<section class="card no-print"><button onclick="save()">この内容を保存</button><button class="secondary" onclick="load()">保存内容を読み込む</button><button class="secondary" onclick="window.print()">印刷 / PDF</button><p class="muted">入力内容はこのブラウザ内に保存できます（localStorage）。</p></section>
+<section class="card no-print"><button onclick="save()">この内容を保存</button><button class="secondary" onclick="load()">保存内容を読み込む</button><button class="secondary" onclick="window.print()">印刷 / PDF</button><button class="secondary" onclick="exportCSV()">CSVを書き出す</button><p class="muted">入力内容はこのブラウザ内に保存できます（localStorage）。</p></section>
 <footer class="muted">EventBudget · 無料イベント予算計算ツール</footer>
 </main>
 <script>
@@ -49,7 +49,7 @@ function addRow(name="",qty=1,price=0){let tr=document.createElement("tr");tr.in
 function resetItems(){document.getElementById("rows").innerHTML="";items.forEach(x=>addRow(...x))}
 function calc(){let total=0;document.querySelectorAll("#rows tr").forEach(tr=>{let inputs=tr.querySelectorAll("input"),q=+inputs[1].value||0,p=+inputs[2].value||0,s=q*p;total+=s;tr.querySelector(".subtotal").textContent=yen(s)});let reserve=total*(Math.max(0,+reserveRate.value||0)/100),budget=+document.getElementById("budget").value||0,people=Math.max(1,+document.getElementById("people").value||1),remain=budget-total-reserve;document.getElementById("total").textContent=yen(total);document.getElementById("reserve").textContent=yen(reserve);document.getElementById("perPerson").textContent=yen((total+reserve)/people);document.getElementById("remaining").textContent=yen(remain);let w=document.getElementById("warning");w.textContent=remain<0?"予算を超過しています。費目や予算を見直してください。": "予算内です。";w.className=remain<0?"warn":""}
 function data(){return {eventName:eventName.value,people:people.value,budget:budget.value,reserveRate:reserveRate.value,items:[...document.querySelectorAll("#rows tr")].map(tr=>[...tr.querySelectorAll("input")].map(i=>i.value))}}
-function save(){localStorage.setItem("eventbudget",JSON.stringify(data()));alert("このブラウザに保存しました")}
+function save(){localStorage.setItem("eventbudget",JSON.stringify(data()));alert("このブラウザに保存しました")}\nfunction exportCSV(){let lines=[["費目","数量","単価","小計"]];document.querySelectorAll("#rows tr").forEach(tr=>{let a=tr.querySelectorAll("input"),q=+a[1].value||0,p=+a[2].value||0;lines.push([a[0].value,q,p,q*p])});let csv="\\uFEFF"+lines.map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(",")).join("\\r\\n");let blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=(document.getElementById("eventName").value||"eventbudget")+"-budget.csv";a.click();URL.revokeObjectURL(url)}
 function load(){let d=JSON.parse(localStorage.getItem("eventbudget")||"null");if(!d){alert("保存データがありません");return}eventName.value=d.eventName;people.value=d.people;budget.value=d.budget;reserveRate.value=d.reserveRate;rows.innerHTML="";d.items.forEach(x=>addRow(x[0],x[1],x[2]));calc()}
 ["people","budget","reserveRate"].forEach(id=>document.getElementById(id).addEventListener("input",calc));resetItems();
 </script></body></html>
