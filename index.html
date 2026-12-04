@@ -1,1 +1,55 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EventBudget</title><style>*{box-sizing:border-box}body{margin:0;padding:18px;background:#f4f7fb;color:#172033;font-family:system-ui,sans-serif}.wrap{max-width:900px;margin:auto}.hero{background:linear-gradient(135deg,#263c8c,#5b76d6);color:white;padding:26px;border-radius:18px}.card{background:white;padding:20px;border-radius:15px;margin:16px 0;box-shadow:0 4px 20px #14264b0a}.grid,.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}label{display:block;font-size:13px;color:#667085;margin:5px 0}input{width:100%;padding:11px;border:1px solid #d5dce8;border-radius:9px;font:inherit}button{border:0;border-radius:9px;padding:11px 14px;background:#334da7;color:#fff;font:inherit;margin:5px 4px 5px 0}.secondary{background:#e8edfa;color:#263c8c}.danger{background:#fae9e9;color:#9a2f2f}.stat{background:#f1f4fc;padding:14px;border-radius:11px}.stat small{display:block;color:#68748c}.stat strong{display:block;font-size:22px;margin-top:5px}.row{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;align-items:end;margin:10px 0}.muted{font-size:13px;color:#667085}.warning{color:#b52e2e;font-weight:bold}@media(max-width:560px){.row{grid-template-columns:1fr 1fr}.row .name{grid-column:1/-1}}@media print{button{display:none}body{background:white;padding:0}.card{box-shadow:none;border:1px solid #ddd}}</style></head><body><main class="wrap"><header class="hero"><h1>EventBudget</h1><p>イベント予算を、かんたん・見える化。</p></header><section class="card"><h2>イベント設定</h2><div class="grid"><div><label>イベント名</label><input id="event" value="新歓イベント"></div><div><label>参加人数</label><input id="people" type="number" min="1" value="30"></div><div><label>予算上限（円）</label><input id="budget" type="number" min="0" value="50000"></div><div><label>予備費率（%）</label><input id="reserve" type="number" min="0" value="10"></div></div></section><section class="card"><h2>費目</h2><div id="items"></div><button id="add" class="secondary">＋ 費目追加</button><button id="reset" class="secondary">初期費目に戻す</button></section><section class="card"><h2>予算サマリー</h2><div class="stats"><div class="stat"><small>費用合計</small><strong id="total">¥0</strong></div><div class="stat"><small>予備費</small><strong id="reserveAmt">¥0</strong></div><div class="stat"><small>1人あたり</small><strong id="per">¥0</strong></div><div class="stat"><small>残額（予備費込み）</small><strong id="left">¥0</strong></div></div><p id="alert"></p><button id="save">保存</button><button id="load" class="secondary">保存を読み込む</button><button id="clear" class="secondary">保存削除</button><button onclick="window.print()" class="secondary">印刷 / PDF</button><p class="muted">データはこのブラウザ内に保存されます。端末間同期はありません。</p></section><p class="muted">EventBudget · 無料イベント予算計算ツール</p></main><script>const defaults=[["会場費",1,10000],["飲食費",30,1000],["備品",1,3000],["印刷",1,1000],["景品",1,3000],["交通費",1,0],["その他",1,0]],$=id=>document.getElementById(id),yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");let data=defaults.map(a=>[...a]);function render(){let h=$("items");h.innerHTML="";data.forEach((a,i)=>{let d=document.createElement("div");d.className="row";d.innerHTML='<div class="name"><label>費目</label><input aria-label="費目名"></div><div><label>数量</label><input type="number" min="0" class="q"></div><div><label>単価（円）</label><input type="number" min="0" class="p"></div><button class="danger">削除</button>';let ins=d.querySelectorAll("input");ins[0].value=a[0];ins[1].value=a[1];ins[2].value=a[2];ins.forEach((x,j)=>x.oninput=()=>{data[i][j]=j===0?x.value:Math.max(0,+x.value||0);calc()});d.querySelector("button").onclick=()=>{data.splice(i,1);render()};h.append(d)});calc()}function calc(){let t=data.reduce((s,a)=>s+(+a[1]||0)*(+a[2]||0),0),r=t*Math.max(0,+$("reserve").value||0)/100,b=Math.max(0,+$("budget").value||0),p=Math.max(1,+$("people").value||1),l=b-t-r;$("total").textContent=yen(t);$("reserveAmt").textContent=yen(r);$("per").textContent=yen(t/p);$("left").textContent=yen(l);$("left").className=l<0?"warning":"";$("alert").textContent=l<0?"⚠ 予算を "+yen(-l)+" 超過しています":"予算内です";$("alert").className=l<0?"warning":""}["people","budget","reserve"].forEach(k=>$(k).oninput=calc);$("add").onclick=()=>{data.push(["新しい費目",1,0]);render()};$("reset").onclick=()=>{data=defaults.map(a=>[...a]);render()};$("save").onclick=()=>{localStorage.setItem("eventbudget",JSON.stringify({event:$("event").value,people:$("people").value,budget:$("budget").value,reserve:$("reserve").value,data}));alert("保存しました")};$("load").onclick=()=>{let v=JSON.parse(localStorage.getItem("eventbudget")||"null");if(!v)return alert("保存データなし");$("event").value=v.event;["people","budget","reserve"].forEach(k=>$(k).value=v[k]);data=v.data||defaults.map(a=>[...a]);render()};$("clear").onclick=()=>{localStorage.removeItem("eventbudget");alert("保存を削除しました")};render();</script></body></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EventBudget｜イベント予算計算</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#172033;background:#f4f7fb}
+body{margin:0;padding:24px 14px}.wrap{max-width:850px;margin:auto}
+header{margin:0 0 20px}h1{margin:0;font-size:clamp(26px,5vw,38px)}header p{color:#667085;margin:.4em 0}
+.card{background:white;border:1px solid #e1e7ef;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #17203308}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:14px;color:#475467;margin-bottom:5px}
+input{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:9px;padding:10px;font:inherit}
+button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:650;cursor:pointer;background:#2457d6;color:white;margin:5px 5px 5px 0}
+button.secondary{background:#e9eef8;color:#20304f}button.danger{background:#fff0f0;color:#a32020}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 4px;border-bottom:1px solid #edf0f5}th{font-size:13px;color:#667085}
+td input{min-width:65px;padding:8px}.itemname{min-width:100px}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.metric{background:#f5f8ff;padding:14px;border-radius:12px}.metric small{display:block;color:#667085}.metric strong{font-size:22px}
+.warn{color:#b42318;font-weight:700}.muted{color:#667085;font-size:13px}
+@media(max-width:520px){body{padding:14px 8px}.card{padding:12px;overflow-x:auto}}
+@media print{body{background:white}.no-print,button{display:none!important}.card{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body><main class="wrap">
+<header><h1>EventBudget</h1><p>イベント予算を、かんたんに見える化。</p></header>
+<section class="card"><div class="grid">
+<div><label>イベント名</label><input id="eventName" placeholder="例：新歓交流会"></div>
+<div><label>参加人数</label><input id="people" type="number" min="1" value="30"></div>
+<div><label>予算上限（円）</label><input id="budget" type="number" min="0" value="60000"></div>
+<div><label>予備費率（%）</label><input id="reserveRate" type="number" min="0" max="100" value="10"></div>
+</div></section>
+<section class="card"><h2>費目</h2><table><thead><tr><th>項目</th><th>数量</th><th>単価（円）</th><th>小計</th><th class="no-print"></th></tr></thead><tbody id="rows"></tbody></table>
+<button onclick="addRow()">＋ 費目を追加</button><button class="secondary" onclick="resetItems()">初期項目に戻す</button></section>
+<section class="card"><h2>予算サマリー</h2><div class="summary">
+<div class="metric"><small>費用合計</small><strong id="total">¥0</strong></div>
+<div class="metric"><small>予備費</small><strong id="reserve">¥0</strong></div>
+<div class="metric"><small>1人あたり</small><strong id="perPerson">¥0</strong></div>
+<div class="metric"><small>予算残額</small><strong id="remaining">¥0</strong></div>
+</div><p id="warning"></p></section>
+<section class="card no-print"><button onclick="save()">この内容を保存</button><button class="secondary" onclick="load()">保存内容を読み込む</button><button class="secondary" onclick="window.print()">印刷 / PDF</button><p class="muted">入力内容はこのブラウザ内に保存できます（localStorage）。</p></section>
+<footer class="muted">EventBudget · 無料イベント予算計算ツール</footer>
+</main>
+<script>
+let items=[["会場費",1,15000],["飲食費",30,1000],["備品",1,5000],["装飾",1,3000]];
+const yen=n=>"¥"+Math.round(n).toLocaleString("ja-JP");
+function addRow(name="",qty=1,price=0){let tr=document.createElement("tr");tr.innerHTML=`<td><input class="itemname" value="${name}" aria-label="費目"></td><td><input type="number" min="0" value="${qty}" aria-label="数量"></td><td><input type="number" min="0" value="${price}" aria-label="単価"></td><td class="subtotal">¥0</td><td class="no-print"><button class="danger" onclick="this.closest('tr').remove();calc()">削除</button></td>`;tr.querySelectorAll("input").forEach(i=>i.addEventListener("input",calc));document.getElementById("rows").appendChild(tr);calc()}
+function resetItems(){document.getElementById("rows").innerHTML="";items.forEach(x=>addRow(...x))}
+function calc(){let total=0;document.querySelectorAll("#rows tr").forEach(tr=>{let inputs=tr.querySelectorAll("input"),q=+inputs[1].value||0,p=+inputs[2].value||0,s=q*p;total+=s;tr.querySelector(".subtotal").textContent=yen(s)});let reserve=total*(Math.max(0,+reserveRate.value||0)/100),budget=+document.getElementById("budget").value||0,people=Math.max(1,+document.getElementById("people").value||1),remain=budget-total-reserve;document.getElementById("total").textContent=yen(total);document.getElementById("reserve").textContent=yen(reserve);document.getElementById("perPerson").textContent=yen((total+reserve)/people);document.getElementById("remaining").textContent=yen(remain);let w=document.getElementById("warning");w.textContent=remain<0?"予算を超過しています。費目や予算を見直してください。": "予算内です。";w.className=remain<0?"warn":""}
+function data(){return {eventName:eventName.value,people:people.value,budget:budget.value,reserveRate:reserveRate.value,items:[...document.querySelectorAll("#rows tr")].map(tr=>[...tr.querySelectorAll("input")].map(i=>i.value))}}
+function save(){localStorage.setItem("eventbudget",JSON.stringify(data()));alert("このブラウザに保存しました")}
+function load(){let d=JSON.parse(localStorage.getItem("eventbudget")||"null");if(!d){alert("保存データがありません");return}eventName.value=d.eventName;people.value=d.people;budget.value=d.budget;reserveRate.value=d.reserveRate;rows.innerHTML="";d.items.forEach(x=>addRow(x[0],x[1],x[2]));calc()}
+["people","budget","reserveRate"].forEach(id=>document.getElementById(id).addEventListener("input",calc));resetItems();
+</script></body></html>
