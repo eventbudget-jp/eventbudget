@@ -20,26 +20,26 @@ td input{min-width:65px;padding:8px}.itemname{min-width:100px}
 .metric{background:#f5f8ff;padding:14px;border-radius:12px}.metric small{display:block;color:#667085}.metric strong{font-size:22px}
 .warn{color:#b42318;font-weight:700}.muted{color:#667085;font-size:13px}
 @media(max-width:520px){body{padding:14px 8px}.card{padding:12px;overflow-x:auto}}
-@media print{body{background:white}.no-print,button{display:none!important}.card{box-shadow:none;break-inside:avoid}}
+.wrap{max-width:900px}.intro{max-width:680px;color:#667085;line-height:1.7}.card h2{font-size:20px;margin:0 0 16px}.section-kicker{font-size:12px;letter-spacing:.08em;color:#667085;font-weight:700;margin-bottom:5px}.templatebar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.templatebar label{margin:0}.templatebar select{font:inherit;border:1px solid #cbd5e1;border-radius:9px;padding:10px;background:#fff;color:#172033}.table-wrap{overflow-x:auto}table{min-width:650px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{border:1px solid #e5ebf5}.metric strong{display:block;margin-top:5px}.metric:last-child{background:#eef5ff}.actions{display:flex;flex-wrap:wrap;gap:8px}.actions button{margin:0}details.tools{border:1px solid #e1e7ef;border-radius:14px;padding:14px 16px;background:#fff;margin:16px 0}details.tools summary{cursor:pointer;font-weight:700;color:#20304f}details.tools .tools-body{padding-top:14px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}@media(max-width:520px){body{padding:16px 10px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}.metric strong{font-size:19px}.table-wrap{overflow-x:auto}}@media print{body{background:white}.no-print,button{display:none!important}.card{box-shadow:none;break-inside:avoid}}
 </style>
 </head>
 <body><main class="wrap">
-<header><h1>EventBudget</h1><p>イベント予算を、かんたんに見える化。</p></header>
-<section class="card"><div class="grid">
+<header><div class="section-kicker">FREE EVENT PLANNER</div><h1>EventBudget</h1><p class="intro">イベント予算を入力するだけで整理。費用合計・予備費・1人あたりの金額をすぐ確認できます。</p></header>
+<section class="card"><div class="section-kicker">STEP 1</div><h2>イベントの基本情報</h2><div class="grid">
 <div><label>イベント名</label><input id="eventName" placeholder="例：新歓交流会"></div>
 <div><label>参加人数</label><input id="people" type="number" min="1" value="30"></div>
 <div><label>予算上限（円）</label><input id="budget" type="number" min="0" value="60000"></div>
 <div><label>予備費率（%）</label><input id="reserveRate" type="number" min="0" max="100" value="10"></div>
 </div></section>
-<section class="card"><h2>費目</h2><div class="no-print"><button class="secondary" onclick="applyPreset('welcome')">新歓テンプレート</button><button class="secondary" onclick="applyPreset('festival')">学園祭テンプレート</button><button class="secondary" onclick="applyPreset('meeting')">会議テンプレート</button></div><table><thead><tr><th>項目</th><th>数量</th><th>単価（円）</th><th>小計</th><th class="no-print"></th></tr></thead><tbody id="rows"></tbody></table>
-<button onclick="addRow()">＋ 費目を追加</button><button class="secondary" onclick="resetItems()">初期項目に戻す</button></section>
-<section class="card"><h2>予算サマリー</h2><div class="summary">
+<section class="card"><div class="section-kicker">STEP 2</div><h2>費用を入力</h2><div class="templatebar no-print"><label for="preset">テンプレート</label><select id="preset" onchange="if(this.value)applyPreset(this.value);this.value=''"><option value="">選択して開始</option><option value="welcome">新歓交流会</option><option value="festival">学園祭</option><option value="meeting">サークル会議</option></select><span class="muted">選択すると入力内容が置き換わります</span></div><div class="table-wrap"><table><thead><tr><th>項目</th><th>数量</th><th>単価（円）</th><th>小計</th><th class="no-print"></th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="actions no-print"><button onclick="addRow()">＋ 費目を追加</button><button class="secondary" onclick="resetItems()">初期項目に戻す</button></div></section>
+<section class="card"><div class="section-kicker">STEP 3</div><h2>予算の確認</h2><div class="summary">
 <div class="metric"><small>費用合計</small><strong id="total">¥0</strong></div>
 <div class="metric"><small>予備費</small><strong id="reserve">¥0</strong></div>
 <div class="metric"><small>1人あたり</small><strong id="perPerson">¥0</strong></div>
 <div class="metric"><small>予算残額</small><strong id="remaining">¥0</strong></div>
 </div><p id="warning"></p></section>
-<section class="card no-print"><button onclick="save()">この内容を保存</button><button class="secondary" onclick="load()">保存内容を読み込む</button><button class="secondary" onclick="window.print()">印刷 / PDF</button><button class="secondary" onclick="exportCSV()">CSVを書き出す</button><button class="secondary" onclick="shareBudget()">共有URLを作る</button><p class="muted">入力内容はこのブラウザ内に保存できます（localStorage）。</p></section>
+<details class="tools no-print"><summary>保存・共有・書き出し（必要なときだけ）</summary><div class="tools-body"><div class="actions"><button onclick="save()">保存</button><button class="secondary" onclick="load()">保存内容を読み込む</button><button class="secondary" onclick="shareBudget()">共有URL</button><button class="secondary" onclick="exportCSV()">CSV</button><button class="secondary" onclick="window.print()">印刷 / PDF</button></div><p class="muted">保存はこのブラウザ内です。共有URLには入力した予算情報が含まれます。</p></div></details>
 <footer class="muted">EventBudget · 無料イベント予算計算ツール</footer>
 </main>
 <script>
