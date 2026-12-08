@@ -164,12 +164,12 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
         <div class="fields four">
           <div class="field"><label for="eventName">イベント名</label><input id="eventName" placeholder="例：新歓交流会"></div>
           <div class="field"><label for="people">参加予定人数</label><div class="input-suffix"><input id="people" type="number" min="1" step="1" value="30"><span>人</span></div></div>
-          <div class="field"><label for="participantFee">参加者から集める金額 <span style="color:#176b46">（収入・1人）</span></label><div class="input-suffix"><input id="participantFee" type="number" min="0" step="100" value="2000"><span>円</span></div><p class="micro">参加費・会費など。徴収しない場合は0円。</p></div>
+          <div class="field" id="participantFeeField"><label for="participantFee">参加者から集める金額 <span style="color:#176b46">（収入・1人）</span></label><div class="input-suffix"><input id="participantFee" type="number" min="0" step="100" value="2000"><span>円</span></div><p class="micro">参加費・会費など。徴収しない場合は0円。</p></div>
           <div class="field"><label for="budget">支出予算の上限</label><div class="input-suffix"><input id="budget" type="number" min="0" step="1000" value="60000"><span>円</span></div></div>
         </div>
-        <div class="field" style="max-width:260px;margin-top:13px"><label for="reserveRate">予備費率 <span class="hint-wrap"><button class="hint-button" type="button" aria-label="予備費率の目安を表示" aria-expanded="false" onclick="toggleReserveHint(this)">?</button><span class="hint-pop" hidden>予備費は一般的な目安として、費用が読みやすい小規模イベントなら5〜10%、人数変動・天候・追加購入など不確定要素が多い場合は10〜15%程度を検討。これは一律の正解ではありません。団体の規程やイベントのリスクに合わせて設定してください。</span></span></label><div class="input-suffix"><input id="reserveRate" type="number" min="0" max="100" step="1" value="10"><span>%</span></div><p class="micro">入力欄横の「？」で設定目安を確認できます。</p></div>
+        <div id="reserveRateField" class="field" style="max-width:260px;margin-top:13px"><label for="reserveRate">予備費率 <span class="hint-wrap"><button class="hint-button" type="button" aria-label="予備費率の目安を表示" aria-expanded="false" onclick="toggleReserveHint(this)">?</button><span class="hint-pop" hidden>予備費は一般的な目安として、費用が読みやすい小規模イベントなら5〜10%、人数変動・天候・追加購入など不確定要素が多い場合は10〜15%程度を検討。これは一律の正解ではありません。団体の規程やイベントのリスクに合わせて設定してください。</span></span></label><div class="input-suffix"><input id="reserveRate" type="number" min="0" max="100" step="1" value="10"><span>%</span></div><p class="micro">入力欄横の「？」で設定目安を確認できます。</p></div>
       </section>
-      <section class="card banquet-card" id="banquetInputs" hidden><h2>飲み会の飲食費</h2><p class="subtext">飲食代と予備費率から参加費を自動算出します。</p><div class="field"><label for="banquetFood">お店に支払う飲食代（1人）</label><input id="banquetFood" type="number" min="0" step="100" value="3000"></div><p class="micro">参加費は飲食代＋予備費を100円単位で切り上げます。</p></section>
+      <div id="banquetInputs" class="banquet-basic" hidden style="margin-top:14px;padding:14px;border:1px solid #dce9e3;border-radius:12px;background:#f7fbf8"><div class="field"><label for="banquetFood">コース・飲み放題料金（1人／円）</label><input id="banquetFood" type="number" min="0" step="100" value="3000"><p class="micro">ホットペッパーグルメ・食べログ等に掲載されたコース料金を入力。</p></div><label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input id="banquetReserveEnabled" type="checkbox" checked style="width:auto">予備費を含める</label><div id="banquetFeeResult" style="font-weight:700;color:#176b46;font-size:1.08rem">参加費（1人）：3,300円</div><p class="micro">予備費を含める場合は、設定率を加算して100円単位で切り上げます。</p></div>
       <section class="card" id="standardCosts">
         <div class="card-head"><div><div class="step">STEP 02 / COSTS</div><h2>費用の内訳</h2><p class="subtext">固定費と、参加人数に応じて増える費用を分けると、プラン比較の精度が上がります。</p></div><button class="btn secondary small no-print" type="button" onclick="addRow()">＋ 費目追加</button></div>
         <div class="table-wrap">
@@ -290,7 +290,7 @@ function markTouched(){touched=true;}
 window.addEventListener("beforeunload",e=>{if(touched){e.preventDefault();e.returnValue="";}});
 function escapeAttr(s){return String(s).replaceAll("&","&amp;").replaceAll('"',"&quot;").replaceAll("<","&lt;").replaceAll(">","&gt;");}
 function currentPeople(){return Math.max(1,integer($("people").value,1));}
-function reservePercent(){return Math.min(100,integer($("reserveRate").value,0));}
+function reservePercent(){return currentMode==="banquet"&&!$("banquetReserveEnabled").checked?0:Math.min(100,integer($("reserveRate").value,0));}
 function getItems(){
   return [...$("rows").querySelectorAll("tr")].map(tr=>({
     type:tr.querySelector(".expense-type").value,
@@ -323,7 +323,7 @@ function resetItems(){
   markTouched();calculateAndRender();showToast("初期項目に戻しました","info");
 }
 const presets={
-  banquet:{name:"飲み会・宴会",people:20,fee:3300,budget:70000,reserveRate:10,banquetFood:3000,mode:"banquet",items:[]},
+  banquet:{name:"飲み会・宴会",people:20,fee:3300,budget:70000,reserveRate:10,banquetFood:3000,banquetReserveEnabled:true,mode:"banquet",items:[]},
   welcome:{name:"新歓交流会",people:30,fee:2000,budget:60000,items:[["fixed","会場費",1,15000],["per","飲食費",1,1000],["fixed","備品",1,5000],["fixed","装飾",1,3000]]},
   festival:{name:"学園祭",people:100,fee:1500,budget:150000,items:[["fixed","出店備品",1,25000],["per","材料費",1,500],["fixed","装飾",1,10000],["fixed","衛生用品",1,5000],["fixed","予備備品",1,8000]]},
   meeting:{name:"サークル会議",people:15,fee:1000,budget:20000,items:[["fixed","会場費",1,5000],["per","飲み物",1,200],["per","資料印刷",1,100],["fixed","備品",1,2000]]},
@@ -332,11 +332,11 @@ const presets={
   trip:{name:"日帰り旅行",people:25,fee:5000,budget:125000,items:[["fixed","交通・貸切費",1,45000],["per","食事代",1,1800],["per","入場料",1,1200],["fixed","保険・雑費",1,5000]]}
 };
 let currentMode="standard";
-function setMode(mode,notify=true){currentMode=mode==="banquet"?"banquet":"standard";const b=currentMode==="banquet";$("modeStandard").classList.toggle("active",!b);$("modeBanquet").classList.toggle("active",b);$("banquetInputs").hidden=!b;$("standardCosts").hidden=b;$("participantFee").readOnly=b;calculateAndRender();if(notify)showToast("モードを切り替えました","info");}
+function setMode(mode,notify=true){currentMode=mode==="banquet"?"banquet":"standard";const b=currentMode==="banquet";$("modeStandard").classList.toggle("active",!b);$("modeBanquet").classList.toggle("active",b);$("banquetInputs").hidden=!b;$("standardCosts").hidden=b;$("participantFee").readOnly=b;$("participantFeeField").hidden=b;$("reserveRateField").hidden=b&&!$("banquetReserveEnabled").checked;calculateAndRender();if(notify)showToast("モードを切り替えました","info");}
 function toggleReserveHint(button){const pop=button.parentElement.querySelector(".hint-pop");const opening=pop.hidden;pop.hidden=!opening;button.setAttribute("aria-expanded",String(opening));}
 function applyPreset(key){
   const p=presets[key];if(!p)return;
-  setMode(p.mode||"standard",false);if(p.banquetFood!==undefined)$("banquetFood").value=p.banquetFood;$("eventName").value=p.name;$("people").value=p.people;$("participantFee").value=p.fee;$("budget").value=p.budget;$("reserveRate").value=p.reserveRate??10;
+  setMode(p.mode||"standard",false);if(p.banquetFood!==undefined)$("banquetFood").value=p.banquetFood;$("banquetReserveEnabled").checked=p.banquetReserveEnabled!==false;$("eventName").value=p.name;$("people").value=p.people;$("participantFee").value=p.fee;$("budget").value=p.budget;$("reserveRate").value=p.reserveRate??10;
   $("rows").innerHTML="";p.items.forEach(item=>addRow(...item));
   $("eventName").value=p.name;markTouched();syncScenarioA(false);calculateAndRender();
   trackEvent("preset_apply",{preset:key,mode:currentMode});showToast(p.name+"のテンプレートを適用しました","success");
@@ -351,7 +351,7 @@ function renderRowSubtotals(){
   });
 }
 function updateSummary(){
-  const people=currentPeople();if(currentMode==="banquet")$("participantFee").value=Math.ceil(Math.max(0,Number($("banquetFood").value)||0)*(1+reservePercent()/100)/100)*100;const fee=Math.max(0,Number($("participantFee").value)||0);
+  const people=currentPeople();if(currentMode==="banquet")$("participantFee").value=Math.ceil(Math.max(0,Number($("banquetFood").value)||0)*(1+reservePercent()/100)/100)*100;if(currentMode==="banquet")$("banquetFeeResult").textContent="参加費（1人）："+yen(Number($("participantFee").value)||0);const fee=Math.max(0,Number($("participantFee").value)||0);
   const cost=calculateCost(people),reserve=cost*reservePercent()/100,outlay=cost+reserve;
   const revenue=people*fee,balance=revenue-outlay,budget=Math.max(0,Number($("budget").value)||0),remaining=budget-outlay;
   $("total").textContent=yen(cost);$("reserve").textContent=yen(reserve);$("outlay").textContent=yen(outlay);
@@ -394,7 +394,7 @@ function syncScenarioA(show=true){
   calculateAndRender();if(show)showToast("現在の条件をA案に反映しました","success");
 }
 function data(){
-  return {mode:currentMode,banquetFood:$("banquetFood").value,eventName:$("eventName").value,people:$("people").value,participantFee:$("participantFee").value,budget:$("budget").value,reserveRate:$("reserveRate").value,
+  return {mode:currentMode,banquetFood:$("banquetFood").value,banquetReserveEnabled:$("banquetReserveEnabled").checked,eventName:$("eventName").value,people:$("people").value,participantFee:$("participantFee").value,budget:$("budget").value,reserveRate:$("reserveRate").value,
     items:getItems().map(x=>[x.type,x.name,x.qty,x.price]),
     scenarios:[...document.querySelectorAll(".scenario-card")].map(c=>Object.fromEntries(["name","people","fee","adjustment"].map(k=>[k,c.querySelector('[data-field="'+k+'"]').value])))};
 }
@@ -418,7 +418,7 @@ function legacyItems(list,people){
 function applyData(d){
   if(!d||!Array.isArray(d.items))throw new Error("invalid data");
   const people=Math.max(1,Number(d.people)||1);
-  setMode(d.mode||"standard",false);if(d.banquetFood!==undefined)$("banquetFood").value=Number(d.banquetFood)||0;
+  setMode(d.mode||"standard",false);if(d.banquetFood!==undefined)$("banquetFood").value=Number(d.banquetFood)||0;$("banquetReserveEnabled").checked=d.banquetReserveEnabled!==false;
   $("eventName").value=String(d.eventName||"");$("people").value=people;
   $("participantFee").value=Number(d.participantFee??2000)||0;$("budget").value=Number(d.budget)||0;
   $("reserveRate").value=Math.min(100,Math.max(0,Number(d.reserveRate)||0));
@@ -470,6 +470,7 @@ document.querySelectorAll(".scenario-card input").forEach(input=>{
   input.addEventListener("input",()=>{markTouched();calculateAndRender();});
   input.addEventListener("change",()=>trackEvent("scenario_plan_adjust",{plan:input.closest(".scenario-card").dataset.scenario}));
 });
+$("banquetReserveEnabled").addEventListener("change",()=>{markTouched();$("reserveRateField").hidden=currentMode==="banquet"&&!$("banquetReserveEnabled").checked;calculateAndRender();showToast($("banquetReserveEnabled").checked?"予備費を含めます":"予備費なしに設定しました","info");});
 defaultItems.forEach(item=>addRow(...item));
 $("rows").querySelectorAll("tr").forEach(()=>{});
 calculateAndRender();loadShared();touched=false;
