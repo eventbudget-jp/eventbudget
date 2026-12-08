@@ -336,7 +336,7 @@ function setMode(mode,notify=true){currentMode=mode==="banquet"?"banquet":"stand
 function toggleReserveHint(button){const pop=button.parentElement.querySelector(".hint-pop");const opening=pop.hidden;pop.hidden=!opening;button.setAttribute("aria-expanded",String(opening));}
 function applyPreset(key){
   const p=presets[key];if(!p)return;
-  setMode(p.mode||"standard",false);if(p.banquetFood!==undefined)$("banquetFood").value=p.banquetFood;$("banquetReserveEnabled").checked=p.banquetReserveEnabled!==false;$("eventName").value=p.name;$("people").value=p.people;$("participantFee").value=p.fee;$("budget").value=p.budget;$("reserveRate").value=p.reserveRate??10;
+  setMode(p.mode||"standard",false);if(p.banquetFood!==undefined)$("banquetFood").value=p.banquetFood;$("banquetReserveEnabled").checked=p.banquetReserveEnabled!==false;$("reserveRateField").hidden=currentMode==="banquet"&&!$("banquetReserveEnabled").checked;$("eventName").value=p.name;$("people").value=p.people;$("participantFee").value=p.fee;$("budget").value=p.budget;$("reserveRate").value=p.reserveRate??10;
   $("rows").innerHTML="";p.items.forEach(item=>addRow(...item));
   $("eventName").value=p.name;markTouched();syncScenarioA(false);calculateAndRender();
   trackEvent("preset_apply",{preset:key,mode:currentMode});showToast(p.name+"のテンプレートを適用しました","success");
@@ -418,7 +418,7 @@ function legacyItems(list,people){
 function applyData(d){
   if(!d||!Array.isArray(d.items))throw new Error("invalid data");
   const people=Math.max(1,Number(d.people)||1);
-  setMode(d.mode||"standard",false);if(d.banquetFood!==undefined)$("banquetFood").value=Number(d.banquetFood)||0;$("banquetReserveEnabled").checked=d.banquetReserveEnabled!==false;
+  setMode(d.mode||"standard",false);if(d.banquetFood!==undefined)$("banquetFood").value=Number(d.banquetFood)||0;$("banquetReserveEnabled").checked=d.banquetReserveEnabled!==false;$("reserveRateField").hidden=currentMode==="banquet"&&!$("banquetReserveEnabled").checked;
   $("eventName").value=String(d.eventName||"");$("people").value=people;
   $("participantFee").value=Number(d.participantFee??2000)||0;$("budget").value=Number(d.budget)||0;
   $("reserveRate").value=Math.min(100,Math.max(0,Number(d.reserveRate)||0));
