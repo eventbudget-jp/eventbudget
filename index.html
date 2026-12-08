@@ -292,9 +292,10 @@ function getItems(){
     price:Math.max(0,Number(tr.querySelector(".unitprice").value)||0)
   }));
 }
-function calculateCost(people){
-  return getItems().reduce((sum,item)=>sum+item.qty*item.price*(item.type==="per"?people:1),0);
+function getCostComponents(){
+  return getItems().reduce((sum,item)=>{const amount=item.qty*item.price;if(item.type==="per")sum.perPerson+=amount;else sum.fixed+=amount;return sum;},{fixed:0,perPerson:0});
 }
+function calculateCost(people){const parts=getCostComponents();return parts.fixed+parts.perPerson*people;}
 function addRow(type="fixed",name="",qty=1,price=0){
   markTouched();
   const tr=document.createElement("tr");
@@ -351,7 +352,8 @@ function updateSummary(){
   else if(balance<0)$("diagnosis").textContent="予算上限内ですが、参加費収入では"+yen(-balance)+"不足する見込みです。参加費か費用を調整しましょう。";
   else $("diagnosis").textContent="予算上限内で、参加費収入も支出を上回る見込みです。";
   $("breakEvenFee").textContent=yen(Math.ceil(outlay/people))+" / 人";
-  $("breakEvenPeople").textContent=fee>0?Math.ceil(outlay/fee).toLocaleString("ja-JP")+"人":"参加費を入力";
+  const parts=getCostComponents(),factor=1+reservePercent()/100,margin=fee-parts.perPerson*factor,requiredFixed=parts.fixed*factor;
+  $("breakEvenPeople").textContent=fee<=0?"参加費を入力":margin<=0?"この参加費では難しい":Math.max(1,Math.ceil(requiredFixed/margin)).toLocaleString("ja-JP")+"人以上";
 }
 function updateScenarios(){
   const basePeople=currentPeople(),baseCost=calculateCost(basePeople),rate=reservePercent();
