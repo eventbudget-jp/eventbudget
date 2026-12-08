@@ -335,7 +335,7 @@ const presets={
   trip:{name:"日帰り旅行",people:25,fee:5000,budget:125000,items:[["fixed","交通・貸切費",1,45000],["per","食事代",1,1800],["per","入場料",1,1200],["fixed","保険・雑費",1,5000]]}
 };
 let currentMode="standard";
-function setMode(mode,notify=true){currentMode=mode==="banquet"?"banquet":"standard";const banquet=currentMode==="banquet";$("modeStandard").classList.toggle("active",!banquet);$("modeBanquet").classList.toggle("active",banquet);$("modeStandard").setAttribute("aria-selected",String(!banquet));$("modeBanquet").setAttribute("aria-selected",String(banquet));$("banquetInputs").hidden=!banquet;$("standardCosts").hidden=banquet;calculateAndRender();if(notify)showToast(banquet?"飲み会・宴会モードに切り替えました":"通常イベントモードに切り替えました","info");}
+function setMode(mode,notify=true){currentMode=mode==="banquet"?"banquet":"standard";const banquet=currentMode==="banquet";$("modeStandard").classList.toggle("active",!banquet);$("modeBanquet").classList.toggle("active",banquet);$("modeStandard").setAttribute("aria-selected",String(!banquet));$("modeBanquet").setAttribute("aria-selected",String(banquet));$("banquetInputs").hidden=!banquet;$("standardCosts").hidden=banquet;if(!banquet&&$("rows").children.length===0)defaultItems.forEach(item=>addRow(...item));calculateAndRender();if(notify)showToast(banquet?"飲み会・宴会モードに切り替えました":"通常イベントモードに切り替えました","info");}
 function toggleReserveHint(button){const pop=button.parentElement.querySelector(".hint-pop");const opening=pop.hidden;pop.hidden=!opening;button.setAttribute("aria-expanded",String(opening));}
 function applyPreset(key){
   const p=presets[key];if(!p)return;
@@ -444,7 +444,8 @@ function load(){
 function exportCSV(){
   const lines=[["費用区分","費目","数量","単価","参加人数","小計"]];
   const people=currentPeople();
-  getItems().forEach(x=>lines.push([x.type==="per"?"人数連動":"固定費",x.name,x.qty,x.price,people,x.qty*x.price*(x.type==="per"?people:1)]));
+  if(currentMode==="banquet")lines.push(["飲食費（人数連動）","飲食費",1,Math.max(0,Number($("banquetFood").value)||0),people,Math.max(0,Number($("banquetFood").value)||0)*people]);
+  else getItems().forEach(x=>lines.push([x.type==="per"?"人数連動":"固定費",x.name,x.qty,x.price,people,x.qty*x.price*(x.type==="per"?people:1)]));
   const csv="\uFEFF"+lines.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(",")).join("\r\n");
   const blob=new Blob([csv],{type:"text/csv;charset=utf-8;"}),url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download=($("eventName").value||"eventbudget")+"-budget.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
