@@ -78,7 +78,7 @@ td{padding:8px 8px;border-top:1px solid #edf2ee;vertical-align:middle}
 .btn.danger{background:#fff2f1;color:#a33a30;border-color:#f4d9d6}
 .btn.small{padding:8px 11px}
 .micro{font-size:11px;color:#7b8981;line-height:1.6}
-.summary-card{position:sticky;top:16px}
+.summary-card{position:static}.summary-bottom{margin:18px 0 0}.summary-bottom .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
 .balance-box{background:#eaf5ee;border:1px solid #d6eadf;border-radius:14px;padding:15px;margin-bottom:14px}
 .balance-label{font-size:11px;font-weight:700;color:#4c7960}
 .balance-value{font-size:30px;font-weight:850;letter-spacing:-.04em;color:var(--green);margin:4px 0;font-variant-numeric:tabular-nums}
@@ -123,7 +123,7 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
 .toast.show{opacity:1;transform:translateY(0)}.toast.success{border-left:4px solid #54c68a}.toast.error{border-left:4px solid #ff887c}.toast.info{border-left:4px solid #b3e5c7}
 [hidden]{display:none!important}
 @media(max-width:900px){.workspace{grid-template-columns:minmax(0,1fr) minmax(280px,.82fr)}.fields.four{grid-template-columns:repeat(2,minmax(0,1fr))}.scenario-grid{grid-template-columns:1fr}}
-@media(max-width:700px){.header-inner{padding:13px 16px}.nav{gap:13px;font-size:11px}.wrap{padding:22px 14px 34px}.hero{display:block}.hero-note{display:inline-block;margin-top:12px}.workspace{grid-template-columns:1fr}.side-col{order:-1}.summary-card{position:static}.scenario-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.summary-bottom .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.header-inner{padding:13px 16px}.nav{gap:13px;font-size:11px}.wrap{padding:22px 14px 34px}.hero{display:block}.hero-note{display:inline-block;margin-top:12px}.workspace{grid-template-columns:1fr}.side-col{order:-1}.summary-card{position:static}.scenario-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.nav a:nth-child(2){display:none}.fields,.fields.four{grid-template-columns:1fr 1fr}.card{padding:15px}.scenario-grid{grid-template-columns:1fr}.balance-value{font-size:27px}}
 @media print{body{background:#fff}.site-header,.presets,.no-print,.toast-region,footer{display:none!important}.wrap{max-width:none;padding:0}.workspace{display:block}.side-col{margin-top:14px}.summary-card{position:static}.card{box-shadow:none;break-inside:avoid;margin-bottom:12px}.scenario-section{break-inside:avoid}}
 </style>
@@ -233,9 +233,11 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
         <p class="micro">保存はこのブラウザ内です。共有URLには入力内容が含まれ、暗号化されません。個人情報や公開したくない情報は入力しないでください。</p>
       </section>
     </div>
-    <aside class="side-col">
+
+  </div>
+  <section class="card summary-card summary-bottom" aria-labelledby="summaryHeading">
       <section class="card summary-card">
-        <div class="card-head"><div><div class="step">LIVE SUMMARY</div><h2>収支サマリー</h2><p class="subtext">入力内容に合わせて自動更新されます。</p></div></div>
+        <div class="card-head"><div><div class="step">LIVE SUMMARY</div><h2 id="summaryHeading">収支サマリー</h2><p class="subtext">入力内容に合わせて自動更新されます。</p></div></div>
         <div id="balanceBox" class="balance-box">
           <div class="balance-label">参加費ベースの予想収支</div>
           <div class="balance-value" id="balance">+¥1,700</div>
@@ -260,8 +262,8 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
         </div>
         <p class="micro" style="margin:11px 0 0">※参加費収入のみで試算。協賛金・補助金・当日欠席などは含みません。</p>
       </section>
-    </aside>
-  </div>
+
+  </section>
   <section class="card seo-card" id="useCasesSEO">
     <h2>学園祭・新歓・サークルの予算案づくりに</h2>
     <p>EventBudgetは、イベント開催前に費用の見積もりを整理し、参加人数や参加費を変えたときの収支を比較できる無料ツールです。固定費と人数に応じて変わる費用を分けることで、複数の企画案を検討できます。</p>
