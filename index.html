@@ -160,19 +160,19 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
   <div class="workspace" id="planner">
     <div class="main-col">
       <section class="card">
-        <div class="card-head"><div><div class="step">STEP 01 / EVENT</div><h2>イベントの基本情報</h2><p class="subtext">参加人数・参加費・使える予算を設定します。</p></div></div>
+        <div class="card-head"><div><div class="step">STEP 01 / EVENT</div><h2>イベントの基本情報</h2><p class="subtext">参加費は「集めるお金」、費用は「支払うお金」。収入と支出を分けて入力します。</p></div></div>
         <div class="fields four">
           <div class="field"><label for="eventName">イベント名</label><input id="eventName" placeholder="例：新歓交流会"></div>
           <div class="field"><label for="people">参加予定人数</label><div class="input-suffix"><input id="people" type="number" min="1" step="1" value="30"><span>人</span></div></div>
-          <div class="field"><label for="participantFee">1人あたり参加費</label><div class="input-suffix"><input id="participantFee" type="number" min="0" step="100" value="2000"><span>円</span></div></div>
+          <div class="field"><label for="participantFee">参加者から集める金額 <span style="color:#176b46">（収入・1人）</span></label><div class="input-suffix"><input id="participantFee" type="number" min="0" step="100" value="2000"><span>円</span></div><p class="micro">参加費・会費など。徴収しない場合は0円。</p></div>
           <div class="field"><label for="budget">支出予算の上限</label><div class="input-suffix"><input id="budget" type="number" min="0" step="1000" value="60000"><span>円</span></div></div>
         </div>
         <div class="field" style="max-width:260px;margin-top:13px"><label for="reserveRate">予備費率 <span class="hint-wrap"><button class="hint-button" type="button" aria-label="予備費率の目安を表示" aria-expanded="false" onclick="toggleReserveHint(this)">?</button><span class="hint-pop" hidden>予備費は一般的な目安として、費用が読みやすい小規模イベントなら5〜10%、人数変動・天候・追加購入など不確定要素が多い場合は10〜15%程度を検討。これは一律の正解ではありません。団体の規程やイベントのリスクに合わせて設定してください。</span></span></label><div class="input-suffix"><input id="reserveRate" type="number" min="0" max="100" step="1" value="10"><span>%</span></div><p class="micro">入力欄横の「？」で設定目安を確認できます。</p></div>
       </section>
       <section class="card banquet-card" id="banquetInputs" hidden>
         <div class="card-head"><div><div class="step">DRINKS / FOOD ONLY</div><h2>飲食費と予備費</h2><p class="subtext">会場費を計上せず、1人あたり飲食費と予備費だけでシンプルに試算します。</p></div></div>
-        <div class="field banquet-food"><label for="banquetFood">飲食費（1人あたり・円）</label><input id="banquetFood" type="number" min="0" step="100" value="3000"></div>
-        <p class="banquet-note">飲み放題・コース料金など、参加者1人あたりにかかる飲食費を入力してください。会場費・固定費はこのモードの計算に含めません。</p>
+        <div class="field banquet-food"><label for="banquetFood">お店に支払う飲食代 <span style="color:#a15b16">（支出・1人）</span></label><input id="banquetFood" type="number" min="0" step="100" value="3000"><p class="micro">コース・飲み放題などの料金。例：1人3,000円。</p></div>
+        <p class="banquet-note">ここはお店に払う金額です。STEP 01の「集める金額」とは別です。例：参加費3,500円 − 飲食代3,000円 − 予備費など。会場費・固定費はこのモードの計算に含めません。</p>
       </section>
       <section class="card" id="standardCosts">
         <div class="card-head"><div><div class="step">STEP 02 / COSTS</div><h2>費用の内訳</h2><p class="subtext">固定費と、参加人数に応じて増える費用を分けると、プラン比較の精度が上がります。</p></div><button class="btn secondary small no-print" type="button" onclick="addRow()">＋ 費目追加</button></div>
