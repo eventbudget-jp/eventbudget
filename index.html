@@ -43,7 +43,7 @@ button{cursor:pointer}
 h1{font-size:clamp(25px,3vw,34px);line-height:1.2;letter-spacing:-.04em;margin:0;color:#20352a}
 .hero p{margin:8px 0 0;color:var(--muted);font-size:14px;line-height:1.7}
 .hero-note{background:#eaf5ee;border:1px solid #d7eadf;color:var(--green);border-radius:12px;padding:10px 14px;font-size:12px;white-space:nowrap}
-.presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:16px}.mode-tabs{display:flex;gap:8px;padding:5px;background:#eaf2ec;border-radius:13px;margin-bottom:16px;width:max-content;max-width:100%}.mode-tab{border:0;background:transparent;color:#567061;padding:10px 16px;border-radius:9px;font-size:13px;font-weight:750}.mode-tab.active{background:#fff;color:var(--green);box-shadow:0 2px 7px rgba(25,75,45,.09)}.hint-wrap{display:inline-flex;position:relative;vertical-align:middle;margin-left:5px}.hint-button{width:19px;height:19px;border:1px solid #a9c9b4;border-radius:50%;background:#f0f8f2;color:var(--green);font-size:11px;font-weight:800;line-height:17px;padding:0;cursor:pointer}.hint-pop{position:absolute;z-index:20;top:25px;left:0;width:min(290px,75vw);padding:12px 14px;background:#20352a;color:#fff;border-radius:10px;box-shadow:0 8px 24px #20352a30;font-size:12px;line-height:1.7}.banquet-card{background:#fbfefc;border-color:#cfe5d7}.banquet-food{max-width:360px}.banquet-note{font-size:12px;color:#597365;line-height:1.7;margin-top:10px}
 .presets-label{font-size:12px;font-weight:700;color:var(--muted);margin-right:2px}
 .preset-btn{border:1px solid var(--line);background:#fff;color:#385246;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700}
 .preset-btn:hover,.preset-btn.active{border-color:#8bc7a5;background:var(--mint);color:var(--green)}
@@ -141,11 +141,16 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
     <div><div class="eyebrow">EVENT PLANNING / BUDGET SIMULATOR</div><h1>イベント予算を、作る・比べる。</h1><p>費用を整理するだけでなく、参加人数や参加費を変えたときの収支までシミュレーション。</p></div>
     <div class="hero-note">ログイン不要・無料で利用できます</div>
   </section>
+  <div class="mode-tabs no-print" role="tablist" aria-label="予算作成モード"><button class="mode-tab active" id="modeStandard" role="tab" aria-selected="true" type="button" onclick="setMode('standard')">会場あり・通常イベント</button><button class="mode-tab" id="modeBanquet" role="tab" aria-selected="false" type="button" onclick="setMode('banquet')">飲み会・宴会（会場費なし）</button></div>
   <div class="presets no-print">
     <span class="presets-label">テンプレートから開始</span>
     <button class="preset-btn" type="button" onclick="applyPreset('welcome')">新歓交流会</button>
-    <button class="preset-btn" type="button" onclick="applyPreset('festival')">学園祭</button>
+    <button class="preset-btn" type="button" onclick="applyPreset('banquet')">飲み会・宴会</button>
+    <button class="preset-btn" type="button" onclick="applyPreset('festival')">学園祭・文化祭</button>
     <button class="preset-btn" type="button" onclick="applyPreset('meeting')">サークル会議</button>
+    <button class="preset-btn" type="button" onclick="applyPreset('picnic')">ピクニック</button>
+    <button class="preset-btn" type="button" onclick="applyPreset('workshop')">勉強会・ワークショップ</button>
+    <button class="preset-btn" type="button" onclick="applyPreset('trip')">日帰り旅行</button>
   </div>
   <div id="sharedNotice" class="card" hidden style="margin-bottom:16px;background:#edf7f0;border-color:#cfe5d7">
     <strong style="color:#176b46">共有された予算案です</strong>
@@ -162,9 +167,14 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
           <div class="field"><label for="participantFee">1人あたり参加費</label><div class="input-suffix"><input id="participantFee" type="number" min="0" step="100" value="2000"><span>円</span></div></div>
           <div class="field"><label for="budget">支出予算の上限</label><div class="input-suffix"><input id="budget" type="number" min="0" step="1000" value="60000"><span>円</span></div></div>
         </div>
-        <div class="field" style="max-width:220px;margin-top:13px"><label for="reserveRate">予備費率</label><div class="input-suffix"><input id="reserveRate" type="number" min="0" max="100" step="1" value="10"><span>%</span></div></div>
+        <div class="field" style="max-width:260px;margin-top:13px"><label for="reserveRate">予備費率 <span class="hint-wrap"><button class="hint-button" type="button" aria-label="予備費率の目安を表示" aria-expanded="false" onclick="toggleReserveHint(this)">?</button><span class="hint-pop" hidden>予備費は一般的な目安として、費用が読みやすい小規模イベントなら5〜10%、人数変動・天候・追加購入など不確定要素が多い場合は10〜15%程度を検討。これは一律の正解ではありません。団体の規程やイベントのリスクに合わせて設定してください。</span></span></label><div class="input-suffix"><input id="reserveRate" type="number" min="0" max="100" step="1" value="10"><span>%</span></div><p class="micro">入力欄横の「？」で設定目安を確認できます。</p></div>
       </section>
-      <section class="card">
+      <section class="card banquet-card" id="banquetInputs" hidden>
+        <div class="card-head"><div><div class="step">DRINKS / FOOD ONLY</div><h2>飲食費と予備費</h2><p class="subtext">会場費を計上せず、1人あたり飲食費と予備費だけでシンプルに試算します。</p></div></div>
+        <div class="field banquet-food"><label for="banquetFood">飲食費（1人あたり・円）</label><input id="banquetFood" type="number" min="0" step="100" value="3000"></div>
+        <p class="banquet-note">飲み放題・コース料金など、参加者1人あたりにかかる飲食費を入力してください。会場費・固定費はこのモードの計算に含めません。</p>
+      </section>
+      <section class="card" id="standardCosts">
         <div class="card-head"><div><div class="step">STEP 02 / COSTS</div><h2>費用の内訳</h2><p class="subtext">固定費と、参加人数に応じて増える費用を分けると、プラン比較の精度が上がります。</p></div><button class="btn secondary small no-print" type="button" onclick="addRow()">＋ 費目追加</button></div>
         <div class="table-wrap">
           <table>
@@ -293,6 +303,7 @@ function getItems(){
   }));
 }
 function getCostComponents(){
+  if(currentMode==="banquet")return {fixed:0,perPerson:Math.max(0,Number($("banquetFood").value)||0)};
   return getItems().reduce((sum,item)=>{const amount=item.qty*item.price;if(item.type==="per")sum.perPerson+=amount;else sum.fixed+=amount;return sum;},{fixed:0,perPerson:0});
 }
 function calculateCost(people){const parts=getCostComponents();return parts.fixed+parts.perPerson*people;}
@@ -316,15 +327,23 @@ function resetItems(){
 }
 const presets={
   welcome:{name:"新歓交流会",people:30,fee:2000,budget:60000,items:[["fixed","会場費",1,15000],["per","飲食費",1,1000],["fixed","備品",1,5000],["fixed","装飾",1,3000]]},
+  banquet:{name:"飲み会・宴会",people:20,fee:3500,budget:70000,banquetFood:3000,mode:"banquet",items:[]},
   festival:{name:"学園祭",people:100,fee:1500,budget:150000,items:[["fixed","出店備品",1,25000],["per","材料費",1,500],["fixed","装飾",1,10000],["fixed","衛生用品",1,5000],["fixed","予備備品",1,8000]]},
-  meeting:{name:"サークル会議",people:15,fee:1000,budget:20000,items:[["fixed","会場費",1,5000],["per","飲み物",1,200],["per","資料印刷",1,100],["fixed","備品",1,2000]]}
+  meeting:{name:"サークル会議",people:15,fee:1000,budget:20000,items:[["fixed","会場費",1,5000],["per","飲み物",1,200],["per","資料印刷",1,100],["fixed","備品",1,2000]]},
+  picnic:{name:"ピクニック",people:20,fee:1500,budget:30000,items:[["fixed","場所・利用料",1,3000],["per","食材・飲料",1,900],["fixed","消耗品",1,2500]]},
+  workshop:{name:"勉強会・ワークショップ",people:20,fee:1000,budget:25000,items:[["fixed","会場費",1,8000],["per","資料・教材",1,250],["per","飲み物",1,150],["fixed","備品",1,3000]]},
+  trip:{name:"日帰り旅行",people:25,fee:5000,budget:125000,items:[["fixed","交通・貸切費",1,45000],["per","食事代",1,1800],["per","入場料",1,1200],["fixed","保険・雑費",1,5000]]}
 };
+let currentMode="standard";
+function setMode(mode,notify=true){currentMode=mode==="banquet"?"banquet":"standard";const banquet=currentMode==="banquet";$("modeStandard").classList.toggle("active",!banquet);$("modeBanquet").classList.toggle("active",banquet);$("modeStandard").setAttribute("aria-selected",String(!banquet));$("modeBanquet").setAttribute("aria-selected",String(banquet));$("banquetInputs").hidden=!banquet;$("standardCosts").hidden=banquet;calculateAndRender();if(notify)showToast(banquet?"飲み会・宴会モードに切り替えました":"通常イベントモードに切り替えました","info");}
+function toggleReserveHint(button){const pop=button.parentElement.querySelector(".hint-pop");const opening=pop.hidden;pop.hidden=!opening;button.setAttribute("aria-expanded",String(opening));}
 function applyPreset(key){
   const p=presets[key];if(!p)return;
+  setMode(p.mode||"standard",false);if(p.banquetFood!==undefined)$("banquetFood").value=p.banquetFood;
   $("eventName").value=p.name;$("people").value=p.people;$("participantFee").value=p.fee;$("budget").value=p.budget;$("reserveRate").value=10;
   $("rows").innerHTML="";p.items.forEach(item=>addRow(...item));
   $("eventName").value=p.name;markTouched();syncScenarioA(false);calculateAndRender();
-  trackEvent("preset_apply",{preset:key});showToast(p.name+"のテンプレートを適用しました","success");
+  trackEvent("preset_apply",{preset:key,mode:currentMode});showToast(p.name+"のテンプレートを適用しました","success");
 }
 function renderRowSubtotals(){
   const people=currentPeople();
@@ -379,7 +398,7 @@ function syncScenarioA(show=true){
   calculateAndRender();if(show)showToast("現在の条件をA案に反映しました","success");
 }
 function data(){
-  return {eventName:$("eventName").value,people:$("people").value,participantFee:$("participantFee").value,budget:$("budget").value,reserveRate:$("reserveRate").value,
+  return {mode:currentMode,banquetFood:$("banquetFood").value,eventName:$("eventName").value,people:$("people").value,participantFee:$("participantFee").value,budget:$("budget").value,reserveRate:$("reserveRate").value,
     items:getItems().map(x=>[x.type,x.name,x.qty,x.price]),
     scenarios:[...document.querySelectorAll(".scenario-card")].map(c=>Object.fromEntries(["name","people","fee","adjustment"].map(k=>[k,c.querySelector('[data-field="'+k+'"]').value])))};
 }
@@ -403,6 +422,7 @@ function legacyItems(list,people){
 function applyData(d){
   if(!d||!Array.isArray(d.items))throw new Error("invalid data");
   const people=Math.max(1,Number(d.people)||1);
+  setMode(d.mode||"standard",false);$("banquetFood").value=Number(d.banquetFood)||3000;
   $("eventName").value=String(d.eventName||"");$("people").value=people;
   $("participantFee").value=Number(d.participantFee??2000)||0;$("budget").value=Number(d.budget)||0;
   $("reserveRate").value=Math.min(100,Math.max(0,Number(d.reserveRate)||0));
@@ -447,7 +467,7 @@ function loadShared(){
   }catch(e){console.warn("共有データを読み込めません",e);showToast("共有URLの内容を読み込めませんでした","error");}
 }
 function printBudget(){showToast("印刷画面を開きます","info");setTimeout(()=>window.print(),180);}
-["eventName","people","participantFee","budget","reserveRate"].forEach(id=>{
+["eventName","people","participantFee","budget","reserveRate","banquetFood"].forEach(id=>{
   $(id).addEventListener("input",()=>{markTouched();calculateAndRender();});
 });
 document.querySelectorAll(".scenario-card input").forEach(input=>{
