@@ -169,7 +169,7 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
         </div>
         <div id="reserveRateField" class="field" style="max-width:260px;margin-top:13px"><label for="reserveRate">予備費率 <span class="hint-wrap"><button class="hint-button" type="button" aria-label="予備費率の目安を表示" aria-expanded="false" onclick="toggleReserveHint(this)">?</button><span class="hint-pop" hidden>予備費は一般的な目安として、費用が読みやすい小規模イベントなら5〜10%、人数変動・天候・追加購入など不確定要素が多い場合は10〜15%程度を検討。これは一律の正解ではありません。団体の規程やイベントのリスクに合わせて設定してください。</span></span></label><div class="input-suffix"><input id="reserveRate" type="number" min="0" max="100" step="1" value="10"><span>%</span></div><p class="micro">入力欄横の「？」で設定目安を確認できます。</p></div>
       </section>
-      <div id="banquetInputs" class="banquet-basic" hidden style="margin-top:14px;padding:14px;border:1px solid #dce9e3;border-radius:12px;background:#f7fbf8"><div class="field"><label for="banquetFood">コース・飲み放題料金（1人／円）</label><input id="banquetFood" type="number" min="0" step="100" value="3000"><p class="micro">ホットペッパーグルメ・食べログ等に掲載されたコース料金を入力。</p></div><label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input id="banquetReserveEnabled" type="checkbox" checked style="width:auto">予備費を含める</label><div id="banquetFeeResult" style="font-weight:700;color:#176b46;font-size:1.08rem">参加費（1人）：3,300円</div><p class="micro">予備費を含める場合は、設定率を加算して100円単位で切り上げます。</p></div>
+      <div id="banquetInputs" class="banquet-basic" hidden style="margin-top:14px;padding:14px;border:1px solid #dce9e3;border-radius:12px;background:#f7fbf8"><div class="field"><label for="restaurantName">お店の名前（任意）</label><input id="restaurantName" type="text" maxlength="120" placeholder="例：〇〇居酒屋 名駅店"></div><div class="field"><label for="courseName">コース名（任意）</label><input id="courseName" type="text" maxlength="160" placeholder="例：2時間飲み放題付きコース"></div><div class="field"><label for="courseUrl">掲載ページURL（任意）</label><input id="courseUrl" type="url" maxlength="2000" placeholder="https://..."><p class="micro">予約サイトの掲載ページを貼り付け。共有URLにも含まれます。価格の自動取得は現時点では行いません。</p></div><div class="field"><label for="banquetFood">コース・飲み放題料金（1人／円）</label><input id="banquetFood" type="number" min="0" step="100" value="3000"><p class="micro">掲載ページを確認して料金を入力してください。</p></div><label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input id="banquetReserveEnabled" type="checkbox" checked style="width:auto">予備費を含める</label><div id="banquetFeeResult" style="font-weight:700;color:#176b46;font-size:1.08rem">参加費（1人）：3,300円</div><p class="micro">予備費を含める場合は、設定率を加算して100円単位で切り上げます。</p></div>
       <section class="card" id="standardCosts">
         <div class="card-head"><div><div class="step">STEP 02 / COSTS</div><h2>費用の内訳</h2><p class="subtext">固定費と、参加人数に応じて増える費用を分けると、プラン比較の精度が上がります。</p></div><button class="btn secondary small no-print" type="button" onclick="addRow()">＋ 費目追加</button></div>
         <div class="table-wrap">
@@ -394,7 +394,7 @@ function syncScenarioA(show=true){
   calculateAndRender();if(show)showToast("現在の条件をA案に反映しました","success");
 }
 function data(){
-  return {mode:currentMode,banquetFood:$("banquetFood").value,banquetReserveEnabled:$("banquetReserveEnabled").checked,eventName:$("eventName").value,people:$("people").value,participantFee:$("participantFee").value,budget:$("budget").value,reserveRate:$("reserveRate").value,
+  return {mode:currentMode,restaurantName:$("restaurantName").value,courseName:$("courseName").value,courseUrl:$("courseUrl").value,banquetFood:$("banquetFood").value,banquetReserveEnabled:$("banquetReserveEnabled").checked,eventName:$("eventName").value,people:$("people").value,participantFee:$("participantFee").value,budget:$("budget").value,reserveRate:$("reserveRate").value,
     items:getItems().map(x=>[x.type,x.name,x.qty,x.price]),
     scenarios:[...document.querySelectorAll(".scenario-card")].map(c=>Object.fromEntries(["name","people","fee","adjustment"].map(k=>[k,c.querySelector('[data-field="'+k+'"]').value])))};
 }
@@ -419,7 +419,7 @@ function applyData(d){
   if(!d||!Array.isArray(d.items))throw new Error("invalid data");
   const people=Math.max(1,Number(d.people)||1);
   setMode(d.mode||"standard",false);if(d.banquetFood!==undefined)$("banquetFood").value=Number(d.banquetFood)||0;$("banquetReserveEnabled").checked=d.banquetReserveEnabled!==false;$("reserveRateField").hidden=currentMode==="banquet"&&!$("banquetReserveEnabled").checked;
-  $("eventName").value=String(d.eventName||"");$("people").value=people;
+  $("restaurantName").value=String(d.restaurantName||"");$("courseName").value=String(d.courseName||"");$("courseUrl").value=String(d.courseUrl||"");$("eventName").value=String(d.eventName||"");$("people").value=people;
   $("participantFee").value=Number(d.participantFee??2000)||0;$("budget").value=Number(d.budget)||0;
   $("reserveRate").value=Math.min(100,Math.max(0,Number(d.reserveRate)||0));
   $("rows").innerHTML="";legacyItems(d.items,people).forEach(item=>addRow(...item));
@@ -463,7 +463,7 @@ function loadShared(){
   }catch(e){console.warn("共有データを読み込めません",e);showToast("共有URLの内容を読み込めませんでした","error");}
 }
 function printBudget(){showToast("印刷画面を開きます","info");setTimeout(()=>window.print(),180);}
-["eventName","people","participantFee","budget","reserveRate","banquetFood"].forEach(id=>{
+["eventName","people","participantFee","budget","reserveRate","banquetFood","restaurantName","courseName","courseUrl"].forEach(id=>{
   $(id).addEventListener("input",()=>{markTouched();calculateAndRender();});
 });
 document.querySelectorAll(".scenario-card input").forEach(input=>{
