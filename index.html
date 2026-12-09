@@ -127,6 +127,7 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
 @media(max-width:700px){.scenario-grid{grid-template-columns:1fr}.summary-bottom .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.header-inner{padding:13px 16px}.nav{gap:13px;font-size:11px}.wrap{padding:22px 14px 34px}.hero{display:block}.hero-note{display:inline-block;margin-top:12px}.workspace{grid-template-columns:1fr}.side-col{order:-1}.summary-card{position:static}.scenario-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.nav a:nth-child(2){display:none}.fields,.fields.four{grid-template-columns:1fr 1fr}.card{padding:15px}.scenario-grid{grid-template-columns:1fr}.balance-value{font-size:27px}}
 @media print{body{background:#fff}.site-header,.presets,.no-print,.toast-region,footer{display:none!important}.wrap{max-width:none;padding:0}.workspace{display:block}.side-col{margin-top:14px}.summary-card{position:static}.card{box-shadow:none;break-inside:avoid;margin-bottom:12px}.scenario-section{break-inside:avoid}}
+ .quick-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:13px 16px;background:#f0f8f3;border:1px solid #d5e9dc}.quick-summary strong{display:block;color:#176b46;font-size:14px}.quick-summary span{display:block;color:#64756b;font-size:12px;margin-top:3px}.quick-summary .btn{white-space:nowrap}#budgetSummary{scroll-margin-top:18px}
 </style>
 </head>
 <body>
@@ -181,6 +182,7 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
   </div>
   <div class="workspace" id="planner">
     <div class="main-col">
+      <section class="card quick-summary no-print" aria-label="予算結果へのショートカット"><div><strong>予算の見通し</strong><span>入力内容は下の結果にリアルタイム反映されます</span></div><a class="btn secondary small" href="#budgetSummary">結果を見る ↓</a></section>
       <section class="card">
         <div class="card-head"><div><div class="step">STEP 01 / EVENT</div><h2>イベントの基本情報</h2><p class="subtext">開催に必要な費用を見積もり、人数ごとの負担額と予算上限を確認します。</p></div></div>
         <div class="fields four">
@@ -253,8 +255,7 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
     </div>
 
   </div>
-  <section class="card summary-card summary-bottom" aria-labelledby="summaryHeading">
-      <section class="card summary-card">
+  <section class="card summary-card summary-bottom" id="budgetSummary" aria-labelledby="summaryHeading">
         <div class="card-head"><div><div class="step">LIVE SUMMARY</div><h2 id="summaryHeading">予算の見通し</h2><p class="subtext">入力内容に合わせて自動更新されます。</p></div></div>
         <div id="balanceBox" class="balance-box">
           <div class="balance-label">予算上限との差額</div>
