@@ -11,8 +11,8 @@
   gtag('js', new Date());
   gtag('config', 'G-634GRM1DLX');
 </script>
-<title>イベント予算計算・収支シミュレーター｜学園祭・新歓 - EventBudget</title>
-<meta name="description" content="学園祭・新歓・サークルイベントの予算を作成。固定費と人数連動費を分け、参加費・参加人数による収支をシミュレーション。複数プランを比較できる無料ツールです。">
+<title>イベント予算計算ツール｜学園祭・新歓 - EventBudget</title>
+<meta name="description" content="学園祭・新歓・サークルイベントの予算を作成。固定費と人数連動費を分け、参加費・参加人数による支出見込みをシミュレーション。複数プランを比較できる無料ツールです。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://rmuroebiz-art.github.io/eventbudget/">
 <meta property="og:type" content="website">
@@ -182,62 +182,62 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
   <div class="workspace" id="planner">
     <div class="main-col">
       <section class="card">
-        <div class="card-head"><div><div class="step">STEP 01 / EVENT</div><h2>イベントの基本情報</h2><p class="subtext">参加費は「集めるお金」、費用は「支払うお金」。収入と支出を分けて入力します。</p></div></div>
+        <div class="card-head"><div><div class="step">STEP 01 / EVENT</div><h2>イベントの基本情報</h2><p class="subtext">開催に必要な費用を見積もり、人数ごとの負担額と予算上限を確認します。</p></div></div>
         <div class="fields four">
           <div class="field"><label for="eventName">イベント名</label><input id="eventName" placeholder="例：新歓交流会"></div>
           <div class="field"><label for="people">参加予定人数</label><div class="input-suffix"><input id="people" type="number" min="1" step="1" value="30"><span>人</span></div></div>
-          <div class="field" id="participantFeeField"><label for="participantFee">参加者から集める金額 <span style="color:#176b46">（収入・1人）</span></label><div class="input-suffix"><input id="participantFee" type="number" min="0" step="100" value="2000"><span>円</span></div><p class="micro">参加費・会費など。徴収しない場合は0円。</p></div>
+          <div class="field" id="participantFeeField" style="display:none"><label for="participantFee">参加費設定（任意・1人）</label><div class="input-suffix"><input id="participantFee" type="number" min="0" step="100" value="2000"><span>円</span></div><p class="micro">参加費を設定する場合に入力。予算計算の必須項目ではありません。</p></div>
           <div class="field"><label for="budget">支出予算の上限</label><div class="input-suffix"><input id="budget" type="number" min="0" step="1000" value="60000"><span>円</span></div></div>
         </div>
         <div id="reserveRateField" class="field" style="max-width:260px;margin-top:13px"><label for="reserveRate">予備費率 <span class="hint-wrap"><button class="hint-button" type="button" aria-label="予備費率の目安を表示" aria-expanded="false" onclick="toggleReserveHint(this)">?</button><span class="hint-pop" hidden>予備費は一般的な目安として、費用が読みやすい小規模イベントなら5〜10%、人数変動・天候・追加購入など不確定要素が多い場合は10〜15%程度を検討。これは一律の正解ではありません。団体の規程やイベントのリスクに合わせて設定してください。</span></span></label><div class="input-suffix"><input id="reserveRate" type="number" min="0" max="100" step="1" value="10"><span>%</span></div><p class="micro">入力欄横の「？」で設定目安を確認できます。</p></div>
       </section>
-      <div id="banquetInputs" class="banquet-basic" hidden style="margin-top:14px;padding:14px;border:1px solid #dce9e3;border-radius:12px;background:#f7fbf8"><div class="field"><label for="restaurantName">お店の名前（任意）</label><input id="restaurantName" type="text" maxlength="120" placeholder="例：〇〇居酒屋 名駅店"></div><div class="field"><label for="courseName">コース名（任意）</label><input id="courseName" type="text" maxlength="160" placeholder="例：2時間飲み放題付きコース"></div><div class="field"><label for="courseUrl">掲載ページURL（任意）</label><input id="courseUrl" type="url" maxlength="2000" placeholder="https://..."><p class="micro">予約サイトの掲載ページを貼り付け。共有URLにも含まれます。価格の自動取得は現時点では行いません。</p><a id="coursePageLink" class="btn secondary small" href="#" target="_blank" rel="noopener noreferrer" hidden style="display:inline-block;margin-top:6px">掲載ページを開く ↗</a></div><div class="field"><label for="banquetFood">コース・飲み放題料金（1人／円）</label><input id="banquetFood" type="number" min="0" step="100" value="3000"><p class="micro">掲載ページを確認して料金を入力してください。</p></div><label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input id="banquetReserveEnabled" type="checkbox" style="width:auto">予備費を含める</label><div id="banquetFeeResult" style="font-weight:700;color:#176b46;font-size:1.08rem">参加費（1人）：3,300円</div><p class="micro">予備費を含める場合は、設定率を加算して100円単位で切り上げます。</p></div>
+      <div id="banquetInputs" class="banquet-basic" hidden style="margin-top:14px;padding:14px;border:1px solid #dce9e3;border-radius:12px;background:#f7fbf8"><div class="field"><label for="restaurantName">お店の名前（任意）</label><input id="restaurantName" type="text" maxlength="120" placeholder="例：〇〇居酒屋 名駅店"></div><div class="field"><label for="courseName">コース名（任意）</label><input id="courseName" type="text" maxlength="160" placeholder="例：2時間飲み放題付きコース"></div><div class="field"><label for="courseUrl">掲載ページURL（任意）</label><input id="courseUrl" type="url" maxlength="2000" placeholder="https://..."><p class="micro">予約サイトの掲載ページを貼り付け。共有URLにも含まれます。価格の自動取得は現時点では行いません。</p><a id="coursePageLink" class="btn secondary small" href="#" target="_blank" rel="noopener noreferrer" hidden style="display:inline-block;margin-top:6px">掲載ページを開く ↗</a></div><div class="field"><label for="banquetFood">コース・飲み放題料金（1人／円）</label><input id="banquetFood" type="number" min="0" step="100" value="3000"><p class="micro">掲載ページを確認して料金を入力してください。</p></div><label style="display:flex;align-items:center;gap:8px;margin:10px 0"><input id="banquetReserveEnabled" type="checkbox" style="width:auto">予備費を含める</label><div id="banquetFeeResult" style="font-weight:700;color:#176b46;font-size:1.08rem">1人あたり集金目安：3,300円</div><p class="micro">予備費を含める場合は、設定率を加算して100円単位で切り上げます。</p></div>
       <section class="card" id="standardCosts">
-        <div class="card-head"><div><div class="step">STEP 02 / COSTS</div><h2>費用の内訳</h2><p class="subtext">固定費と、参加人数に応じて増える費用を分けると、プラン比較の精度が上がります。</p></div><button class="btn secondary small no-print" type="button" onclick="addRow()">＋ 費目追加</button></div>
+        <div class="card-head"><div><div class="step">STEP 02 / EXPENSES</div><h2>開催費用を入力</h2><p class="subtext">イベント全体でかかる費用か、参加者1人ごとにかかる費用かを選びます。迷ったら「人数ごと」を選んでください。</p></div><button class="btn secondary small no-print" type="button" onclick="addRow()">＋ 費目追加</button></div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th style="width:120px">費用区分</th><th>項目</th><th style="width:76px">数量</th><th style="width:112px">単価（円）</th><th style="width:110px;text-align:right">小計</th><th class="no-print" style="width:42px"></th></tr></thead>
+            <thead><tr><th style="width:120px">かかり方</th><th>項目</th><th style="width:76px">数量</th><th style="width:112px">単価（円）</th><th style="width:110px;text-align:right">小計</th><th class="no-print" style="width:42px"></th></tr></thead>
             <tbody id="rows"></tbody>
           </table>
         </div>
         <div class="btn-row no-print"><button class="btn secondary" type="button" onclick="addRow()">＋ 費目を追加</button><button class="btn ghost" type="button" onclick="resetItems()">初期項目に戻す</button></div>
-        <p class="micro">「人数連動」を選ぶと、数量 × 単価 × 参加人数で計算します。たとえば飲食費が1人1,000円なら、数量1・単価1,000円と入力してください。</p>
+        <p class="micro">「イベント全体」＝会場代など人数に関係なく一括でかかる費用。「人数ごと」＝飲食代など参加者1人ごとにかかる費用。数量×単価で計算し、人数ごとはさらに参加人数を掛けます。</p>
       </section>
       <section class="card scenario-section" id="compare">
-        <div class="card-head"><div><div class="step">STEP 03 / SCENARIOS</div><h2>企画プランを比較</h2><p class="subtext">参加人数・参加費・追加費用を変えて、どの案が現実的か比較できます。</p></div><button class="btn ghost small no-print" type="button" onclick="syncScenarioA()">現在の条件をA案に反映</button></div>
+        <div class="card-head"><div><div class="step">STEP 03 / SCENARIOS</div><h2>プランを比べる</h2><p class="subtext">人数や費用内容を変えた場合の総額・1人あたり負担・予算残額を横並びで確認します。</p></div><button class="btn ghost small no-print" type="button" onclick="syncScenarioA()">現在の条件をA案に反映</button></div>
         <div class="scenario-grid">
           <article class="scenario-card" data-scenario="0">
             <div class="scenario-title">A案 / 基本プラン</div>
             <div class="scenario-field"><label>プラン名</label><input data-field="name" value="基本プラン" aria-label="A案のプラン名"></div>
             <div class="scenario-fields" style="margin-top:8px">
               <div class="scenario-field"><label>参加人数</label><input data-field="people" type="number" min="1" value="30"></div>
-              <div class="scenario-field"><label>参加費 / 人</label><input data-field="fee" type="number" min="0" value="2000"></div>
+              <div class="scenario-field"><label>予算上限（円）</label><input data-field="fee" type="number" min="0" value="80000"></div>
             </div>
-            <div class="scenario-field" style="margin-top:8px"><label>追加・削減費用（円）</label><input data-field="adjustment" type="number" step="1000" value="0"></div>
-            <div class="scenario-output"><div class="result-label">予想収支</div><div class="result-value" data-output="balance">—</div><div class="scenario-foot" data-output="detail">収入 — / 支出 —</div></div>
+            <div class="scenario-field" style="margin-top:8px"><label>この案の追加・削減費用（円）</label><input data-field="adjustment" type="number" step="1000" value="0"></div>
+            <div class="scenario-output"><div class="result-label">予算残額 / 超過</div><div class="result-value" data-output="balance">—</div><div class="scenario-foot" data-output="detail">総額 — · 1人 —</div></div>
           </article>
           <article class="scenario-card" data-scenario="1">
             <div class="scenario-title">B案 / 参加者増</div>
             <div class="scenario-field"><label>プラン名</label><input data-field="name" value="参加者を増やす" aria-label="B案のプラン名"></div>
             <div class="scenario-fields" style="margin-top:8px">
               <div class="scenario-field"><label>参加人数</label><input data-field="people" type="number" min="1" value="40"></div>
-              <div class="scenario-field"><label>参加費 / 人</label><input data-field="fee" type="number" min="0" value="2000"></div>
+              <div class="scenario-field"><label>予算上限（円）</label><input data-field="fee" type="number" min="0" value="2000"></div>
             </div>
-            <div class="scenario-field" style="margin-top:8px"><label>追加・削減費用（円）</label><input data-field="adjustment" type="number" step="1000" value="0"></div>
-            <div class="scenario-output"><div class="result-label">予想収支</div><div class="result-value" data-output="balance">—</div><div class="scenario-foot" data-output="detail">収入 — / 支出 —</div></div>
+            <div class="scenario-field" style="margin-top:8px"><label>この案の追加・削減費用（円）</label><input data-field="adjustment" type="number" step="1000" value="0"></div>
+            <div class="scenario-output"><div class="result-label">予算残額 / 超過</div><div class="result-value" data-output="balance">—</div><div class="scenario-foot" data-output="detail">総額 — · 1人 —</div></div>
           </article>
           <article class="scenario-card" data-scenario="2">
             <div class="scenario-title">C案 / 内容を調整</div>
             <div class="scenario-field"><label>プラン名</label><input data-field="name" value="参加費を見直す" aria-label="C案のプラン名"></div>
             <div class="scenario-fields" style="margin-top:8px">
               <div class="scenario-field"><label>参加人数</label><input data-field="people" type="number" min="1" value="30"></div>
-              <div class="scenario-field"><label>参加費 / 人</label><input data-field="fee" type="number" min="0" value="2500"></div>
+              <div class="scenario-field"><label>予算上限（円）</label><input data-field="fee" type="number" min="0" value="60000"></div>
             </div>
-            <div class="scenario-field" style="margin-top:8px"><label>追加・削減費用（円）</label><input data-field="adjustment" type="number" step="1000" value="-5000"></div>
-            <div class="scenario-output"><div class="result-label">予想収支</div><div class="result-value" data-output="balance">—</div><div class="scenario-foot" data-output="detail">収入 — / 支出 —</div></div>
+            <div class="scenario-field" style="margin-top:8px"><label>この案の追加・削減費用（円）</label><input data-field="adjustment" type="number" step="1000" value="-5000"></div>
+            <div class="scenario-output"><div class="result-label">予算残額 / 超過</div><div class="result-value" data-output="balance">—</div><div class="scenario-foot" data-output="detail">総額 — · 1人 —</div></div>
           </article>
         </div>
-        <p class="micro">追加・削減費用は、費目表の合計に対してこの案だけに加える金額です。会場変更や飲食内容の変更などを想定しています。マイナスは削減です。協賛金・補助金など参加費以外の収入は、現在の収支計算には含みません。</p>
+        <p class="micro">各案の予算上限と、費目表に対する追加・削減額を入力します。マイナスは費用を減らす想定。総額と1人あたり負担を見て、企画内容に合う案を選びましょう。</p>
       </section>
       <section class="card no-print">
         <div class="card-head"><div><div class="step">STEP 04 / OUTPUT</div><h2>保存・共有・書き出し</h2><p class="subtext">作成した予算案をあとから再利用できます。</p></div></div>
@@ -255,18 +255,18 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
   </div>
   <section class="card summary-card summary-bottom" aria-labelledby="summaryHeading">
       <section class="card summary-card">
-        <div class="card-head"><div><div class="step">LIVE SUMMARY</div><h2 id="summaryHeading">収支サマリー</h2><p class="subtext">入力内容に合わせて自動更新されます。</p></div></div>
+        <div class="card-head"><div><div class="step">LIVE SUMMARY</div><h2 id="summaryHeading">予算の見通し</h2><p class="subtext">入力内容に合わせて自動更新されます。</p></div></div>
         <div id="balanceBox" class="balance-box">
-          <div class="balance-label">参加費ベースの予想収支</div>
+          <div class="balance-label">予算上限との差額</div>
           <div class="balance-value" id="balance">+¥1,700</div>
-          <div class="balance-caption" id="balanceCaption">参加費収入から支出を差し引いた金額</div>
+          <div class="balance-caption" id="balanceCaption">予算上限から支出見込を差し引いた残額</div>
         </div>
         <div class="metrics">
-          <div class="metric"><div class="metric-label">参加費収入</div><div class="metric-value" id="revenue">¥60,000</div></div>
-          <div class="metric"><div class="metric-label">支出合計（予備費込）</div><div class="metric-value" id="outlay">¥58,300</div></div>
-          <div class="metric"><div class="metric-label">費用合計</div><div class="metric-value" id="total">¥53,000</div></div>
+          <div class="metric"><div class="metric-label">参加人数</div><div class="metric-value" id="revenue">¥60,000</div></div>
+          <div class="metric"><div class="metric-label">支出見込（予備費込）</div><div class="metric-value" id="outlay">¥58,300</div></div>
+          <div class="metric"><div class="metric-label">費用小計</div><div class="metric-value" id="total">¥53,000</div></div>
           <div class="metric"><div class="metric-label">予備費</div><div class="metric-value" id="reserve">¥5,300</div></div>
-          <div class="metric"><div class="metric-label">1人あたり必要額</div><div class="metric-value" id="perPerson">¥1,944</div></div>
+          <div class="metric"><div class="metric-label">1人あたり負担目安</div><div class="metric-value" id="perPerson">¥1,944</div></div>
           <div class="metric"><div class="metric-label">予算上限の残額</div><div class="metric-value" id="remaining">¥1,700</div></div>
         </div>
         <div class="progress-wrap">
@@ -275,21 +275,21 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
         </div>
         <div id="diagnosis" class="diagnosis">予算上限内です。現在の参加費設定では黒字見込みです。</div>
         <div class="break-even">
-          <div class="break-item"><span>赤字を避ける参加費</span><strong id="breakEvenFee">¥1,944 / 人</strong></div>
-          <div class="break-item"><span>黒字になる参加人数</span><strong id="breakEvenPeople">30人</strong></div>
+          <div class="break-item"><span>予算内に収める1人あたり目安</span><strong id="breakEvenFee">¥1,944 / 人</strong></div>
+          <div class="break-item"><span>予算上限</span><strong id="breakEvenPeople">30人</strong></div>
         </div>
-        <p class="micro" style="margin:11px 0 0">※参加費収入のみで試算。協賛金・補助金・当日欠席などは含みません。</p>
+        <p class="micro" style="margin:11px 0 0">※人数・入力費用・予備費率から算出した概算です。</p>
       </section>
 
   </section>
   <section class="card seo-card" id="useCasesSEO">
-    <h2>学園祭・新歓・サークルの予算案づくりに</h2>
-    <p>EventBudgetは、イベント開催前に費用の見積もりを整理し、参加人数や参加費を変えたときの収支を比較できる無料ツールです。固定費と人数に応じて変わる費用を分けることで、複数の企画案を検討できます。</p>
+    <h2>イベント・飲み会・打ち上げの予算づくりに</h2>
+    <p>EventBudgetは、飲み会・打ち上げ・サークル企画などの費用を整理し、参加人数ごとの負担額と予算上限を確認できる無料ツールです。イベント全体でかかる費用と1人ごとの費用を分け、複数案を比較できます。</p>
     <ul><li>新歓・歓迎会の飲食費や会場費の見積もり</li><li>学園祭・文化祭の参加人数別の費用シミュレーション</li><li>サークルイベントの参加費や黒字・赤字ラインの確認</li><li>予算案のURL共有・CSV出力・印刷</li></ul>
     <p>正式な会計・集金・立替精算を行うシステムではありません。団体の会計規程や承認手順に沿って、予算案の検討に利用してください。</p>
     <p><a href="./guide.html">イベント予算の立て方・予備費と精算ルールのガイド</a></p>
   </section>
-  <footer>EventBudget · 無料イベント予算・収支シミュレーター · <a href="./guide.html">イベント予算の立て方ガイド</a></footer>
+  <footer>EventBudget · 無料イベント予算計算ツール · <a href="./guide.html">イベント予算の立て方ガイド</a></footer>
 </main>
 <script>
 const $ = id => document.getElementById(id);
@@ -330,7 +330,7 @@ function calculateCost(people){const parts=getCostComponents();return parts.fixe
 function addRow(type="fixed",name="",qty=1,price=0){
   markTouched();
   const tr=document.createElement("tr");
-  tr.innerHTML='<td><select class="expense-type" aria-label="費用区分"><option value="fixed">固定費</option><option value="per">人数連動</option></select></td>'+
+  tr.innerHTML='<td><select class="expense-type" aria-label="費用区分"><option value="fixed">イベント全体</option><option value="per">人数ごと</option></select></td>'+
     '<td><input class="expense-input itemname" aria-label="費目" value="'+escapeAttr(name)+'" placeholder="例：会場費"></td>'+
     '<td><input class="expense-input qty" aria-label="数量" type="number" min="0" step="1" value="'+qty+'"></td>'+
     '<td><input class="expense-input unitprice" aria-label="単価" type="number" min="0" step="100" value="'+price+'"></td>'+
@@ -374,37 +374,38 @@ function renderRowSubtotals(){
   });
 }
 function updateSummary(){
-  const people=currentPeople();if(currentMode==="banquet")$("participantFee").value=Math.ceil(Math.max(0,Number($("banquetFood").value)||0)*(1+reservePercent()/100)/100)*100;if(currentMode==="banquet")$("banquetFeeResult").textContent="参加費（1人）："+yen(Number($("participantFee").value)||0);const fee=Math.max(0,Number($("participantFee").value)||0);
+  const people=currentPeople();
+  if(currentMode==="banquet"){
+    $("participantFee").value=Math.ceil(Math.max(0,Number($("banquetFood").value)||0)*(1+reservePercent()/100)/100)*100;
+    $("banquetFeeResult").textContent="1人あたり集金目安："+yen(Number($("participantFee").value)||0);
+  }
   const cost=calculateCost(people),reserve=cost*reservePercent()/100,outlay=cost+reserve;
-  const revenue=people*fee,balance=revenue-outlay,budget=Math.max(0,Number($("budget").value)||0),remaining=budget-outlay;
+  const budget=Math.max(0,Number($("budget").value)||0),remaining=budget-outlay;
   $("total").textContent=yen(cost);$("reserve").textContent=yen(reserve);$("outlay").textContent=yen(outlay);
-  $("revenue").textContent=yen(revenue);$("balance").textContent=(balance>0?"+":"")+yen(balance);
-  $("balance").classList.toggle("negative",balance<0);$("balanceBox").classList.toggle("negative",balance<0);
-  $("balanceCaption").textContent=balance>=0?"参加費収入から支出を差し引いた金額":"参加費収入だけでは支出を賄えません";
+  $("revenue").textContent=people.toLocaleString("ja-JP")+"人";
+  $("balance").textContent=(remaining>0?"+":"")+yen(remaining);
+  $("balance").classList.toggle("negative",remaining<0);$("balanceBox").classList.toggle("negative",remaining<0);
+  $("balanceCaption").textContent=remaining>=0?"予算上限から支出見込を差し引いた残額":"予算上限を超えている金額";
   $("perPerson").textContent=yen(outlay/people);$("remaining").textContent=yen(remaining);
   const ratio=budget>0?outlay/budget*100:0,clamped=Math.max(0,Math.min(100,ratio));
   $("budgetRatio").textContent=budget>0?Math.round(ratio)+"%":"上限未設定";
   $("budgetBar").style.width=clamped+"%";$("budgetBar").classList.toggle("over",remaining<0);
-  $("diagnosis").className="diagnosis"+(remaining<0||balance<0?" warn":"");
-  if(remaining<0)$("diagnosis").textContent="支出が予算上限を"+yen(-remaining)+"超えています。費目・予備費・上限を見直してください。";
-  else if(balance<0)$("diagnosis").textContent="予算上限内ですが、参加費収入では"+yen(-balance)+"不足する見込みです。参加費か費用を調整しましょう。";
-  else $("diagnosis").textContent="予算上限内で、参加費収入も支出を上回る見込みです。";
+  $("diagnosis").className="diagnosis"+(remaining<0?" warn":"");
+  $("diagnosis").textContent=budget<=0?"予算上限を入力すると、超過・残額を確認できます。":remaining<0?"支出見込が予算上限を"+yen(-remaining)+"超えています。費用や予備費を調整しましょう。":"予算上限内です。残額は"+yen(remaining)+"です。";
   $("breakEvenFee").textContent=yen(Math.ceil(outlay/people))+" / 人";
-  const parts=getCostComponents(),factor=1+reservePercent()/100,margin=fee-parts.perPerson*factor,requiredFixed=parts.fixed*factor;
-  $("breakEvenPeople").textContent=fee<=0?"参加費を入力":margin<=0?"この参加費では難しい":Math.max(1,Math.ceil(requiredFixed/margin)).toLocaleString("ja-JP")+"人以上";
+  $("breakEvenPeople").textContent=yen(budget)+"";
 }
 function updateScenarios(){
-  const basePeople=currentPeople(),baseCost=calculateCost(basePeople),rate=reservePercent();
+  const rate=reservePercent();
   document.querySelectorAll(".scenario-card").forEach(card=>{
     const name=card.querySelector('[data-field="name"]').value||"プラン";
     const people=Math.max(1,integer(card.querySelector('[data-field="people"]').value,1));
-    const fee=Math.max(0,Number(card.querySelector('[data-field="fee"]').value)||0);
+    const budget=Math.max(0,Number(card.querySelector('[data-field="fee"]').value)||0);
     const adjustment=Number(card.querySelector('[data-field="adjustment"]').value)||0;
-    const scaledCost=Math.max(0,calculateCost(people)+adjustment);
-    const reserve=scaledCost*rate/100,total=scaledCost+reserve,revenue=people*fee,balance=revenue-total;
+    const base=Math.max(0,calculateCost(people)+adjustment),reserve=base*rate/100,total=base+reserve,remaining=budget-total;
     const result=card.querySelector('[data-output="balance"]');
-    result.textContent=(balance>0?"+":"")+yen(balance);result.classList.toggle("negative",balance<0);
-    card.querySelector('[data-output="detail"]').textContent="収入 "+yen(revenue)+" / 支出 "+yen(total)+" · "+people+"人 · "+yen(fee)+" / 人";
+    result.textContent=(remaining>0?"+":"")+yen(remaining);result.classList.toggle("negative",remaining<0);
+    card.querySelector('[data-output="detail"]').textContent="総額 "+yen(total)+" · 1人 "+yen(total/people)+" · "+people+"人";
     card.querySelector(".scenario-title").textContent=["A案 / ","B案 / ","C案 / "][Number(card.dataset.scenario)]+name;
   });
 }
@@ -425,7 +426,7 @@ function renderSharedOverview(){
   $("sharedRestaurantName").textContent=isBanquet?($("restaurantName").value.trim()||"店舗名未入力"):($("eventName").value.trim()||"イベント名未入力");
   $("sharedCourseName").textContent=isBanquet?($("courseName").value.trim()||"コース名未入力"):"通常イベント";
   $("sharedFoodPriceLabel").textContent=isBanquet?"コース料金 / 1人":"費用合計";
-  $("sharedFoodTotalLabel").textContent=isBanquet?"飲食費合計":"参加費収入";
+  $("sharedFoodTotalLabel").textContent=isBanquet?"飲食費合計":"参加費設定額";
   $("sharedFoodPrice").textContent=yen(isBanquet?food:cost);
   $("sharedParticipantFee").textContent=yen(fee);
   $("sharedPeople").textContent=people.toLocaleString("ja-JP")+"人";
