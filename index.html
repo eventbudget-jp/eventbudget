@@ -155,6 +155,23 @@ footer{padding:22px 2px 0;text-align:center;color:#87938b;font-size:11px}
   <div id="sharedNotice" class="card" hidden style="margin-bottom:16px;background:#edf7f0;border-color:#cfe5d7">
     <strong style="color:#176b46">共有された予算案です</strong>
     <p class="subtext">内容を確認・編集できます。自分用に残す場合は、この端末に保存してください。</p>
+    <div id="sharedOverview" hidden style="margin-top:14px;padding:15px;border:1px solid #cfe5d7;border-radius:12px;background:#fff;color:#20352a">
+      <div style="font-weight:800;color:#176b46;margin-bottom:10px">宴会プラン概要</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:12px">
+        <div><div class="micro">お店</div><strong id="sharedRestaurantName">未入力</strong></div>
+        <div><div class="micro">コース</div><strong id="sharedCourseName">未入力</strong></div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px">
+        <div style="padding:10px;border-radius:9px;background:#f5faf6"><div class="micro">コース料金 / 1人</div><strong id="sharedFoodPrice">—</strong></div>
+        <div style="padding:10px;border-radius:9px;background:#f5faf6"><div class="micro">参加費 / 1人</div><strong id="sharedParticipantFee">—</strong></div>
+        <div style="padding:10px;border-radius:9px;background:#f5faf6"><div class="micro">予定人数</div><strong id="sharedPeople">—</strong></div>
+        <div style="padding:10px;border-radius:9px;background:#f5faf6"><div class="micro">飲食費合計</div><strong id="sharedFoodTotal">—</strong></div>
+        <div style="padding:10px;border-radius:9px;background:#f5faf6"><div class="micro">支出見込（予備費込）</div><strong id="sharedProjectedTotal">—</strong></div>
+        <div style="padding:10px;border-radius:9px;background:#f5faf6"><div class="micro">予算上限</div><strong id="sharedBudget">—</strong></div>
+      </div>
+      <div id="sharedReserveNote" class="micro" style="margin-top:10px"></div>
+      <a id="sharedCourseLink" class="btn secondary small" href="#" target="_blank" rel="noopener noreferrer" hidden style="display:inline-block;margin-top:9px">掲載ページを確認 ↗</a>
+    </div>
     <div class="btn-row"><button class="btn secondary" type="button" onclick="saveSharedCopy()">この内容を自分用に保存</button><span id="sharedSaveStatus" class="micro" aria-live="polite"></span></div>
   </div>
   <div class="workspace" id="planner">
@@ -386,7 +403,32 @@ function updateScenarios(){
   });
 }
 function updateCoursePageLink(){const link=$("coursePageLink");try{const raw=$("courseUrl").value.trim();if(!raw){link.hidden=true;link.removeAttribute("href");return;}const u=new URL(raw);if(u.protocol!=="https:"&&u.protocol!=="http:"){link.hidden=true;link.removeAttribute("href");return;}link.href=u.href;link.hidden=false;}catch(e){link.hidden=true;link.removeAttribute("href");}}
-function calculateAndRender(){renderRowSubtotals();updateSummary();updateScenarios();}
+function renderSharedOverview(){
+  const panel=$("sharedOverview");
+  const isBanquet=currentMode==="banquet";
+  panel.hidden=!isBanquet;
+  if(!isBanquet)return;
+  const food=Math.max(0,Number($("banquetFood").value)||0);
+  const people=currentPeople();
+  const fee=Math.max(0,Number($("participantFee").value)||0);
+  $("sharedRestaurantName").textContent=$("restaurantName").value.trim()||"店舗名未入力";
+  $("sharedCourseName").textContent=$("courseName").value.trim()||"コース名未入力";
+  $("sharedFoodPrice").textContent=yen(food);
+  $("sharedParticipantFee").textContent=yen(fee);
+  $("sharedPeople").textContent=people.toLocaleString("ja-JP")+"人";
+  $("sharedFoodTotal").textContent=yen(food*people);
+  $("sharedProjectedTotal").textContent=yen(calculateCost(people)*(1+reservePercent()/100));
+  $("sharedBudget").textContent=yen(Math.max(0,Number($("budget").value)||0));
+  $("sharedReserveNote").textContent=$("banquetReserveEnabled").checked?"予備費あり："+reservePercent()+"%を加算しています。":"予備費なし：コース料金をもとに参加費を計算しています。";
+  const link=$("sharedCourseLink");
+  try{
+    const raw=$("courseUrl").value.trim();
+    const url=new URL(raw);
+    if(url.protocol==="https:"||url.protocol==="http:"){link.href=url.href;link.hidden=false;}
+    else{link.hidden=true;link.removeAttribute("href");}
+  }catch(e){link.hidden=true;link.removeAttribute("href");}
+}
+function calculateAndRender(){renderRowSubtotals();updateSummary();updateScenarios();renderSharedOverview();}
 function syncScenarioA(show=true){
   const a=document.querySelector('.scenario-card[data-scenario="0"]');
   a.querySelector('[data-field="people"]').value=currentPeople();
