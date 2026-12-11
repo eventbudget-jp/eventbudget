@@ -455,54 +455,6 @@ function addRow(type="fixed",name="",qty=1,price=0){
 function resetItems(){
   $("rows").innerHTML="";
   
-const feedbackSurvey = {
-  id:"01a26394-fcf0-0000-ad0d-23bc21790a39",
-  iteration:null,
-  questions:[
-    {id:"b0215df9-205d-47c4-aa2d-5aa85e9a453d",question:"あなたの立場に近いものを選んでください。"},
-    {id:"0db361fd-6848-420d-aa60-2c877892f2ed",question:"イベント・食事会・飲み会のお金周りで、特に困ることは何ですか？"},
-    {id:"90d8663d-7f88-4cac-9ce5-99bfb6f51eb8",question:"実際に困った場面や、こんな機能があったら便利という意見を教えてください。"}
-  ]
-};
-const feedbackForm=$("feedbackForm");
-if(feedbackForm){
-  try{posthog.capture("survey shown",{$survey_id:feedbackSurvey.id,$survey_iteration:feedbackSurvey.iteration});}catch(e){console.warn("PostHog survey view capture failed",e);}
-  const noProblem=$("feedbackNoProblem");
-  feedbackForm.querySelectorAll('input[name="painPoints"]').forEach(input=>{
-    input.addEventListener("change",()=>{
-      if(input===noProblem&&input.checked)feedbackForm.querySelectorAll('input[name="painPoints"]').forEach(other=>{if(other!==noProblem)other.checked=false;});
-      else if(input.checked)noProblem.checked=false;
-    });
-  });
-  feedbackForm.addEventListener("submit",event=>{
-    event.preventDefault();
-    const role=feedbackForm.querySelector('input[name="respondentRole"]:checked')?.value||"";
-    const painPoints=[...feedbackForm.querySelectorAll('input[name="painPoints"]:checked')].map(input=>input.value);
-    const details=$("feedbackDetails").value.trim();
-    if(!role||painPoints.length===0){showToast("立場と、困りごとを1つ以上選択してください","error");return;}
-    const submissionId=(crypto&&crypto.randomUUID)?crypto.randomUUID():"eb-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
-    try{
-      posthog.capture("survey sent",{
-        $survey_id:feedbackSurvey.id,
-        $survey_iteration:feedbackSurvey.iteration,
-        $survey_submission_id:submissionId,
-        $survey_completed:true,
-        $survey_questions:feedbackSurvey.questions,
-        ["$survey_response_b0215df9-205d-47c4-aa2d-5aa85e9a453d"]:role,
-        ["$survey_response_0db361fd-6848-420d-aa60-2c877892f2ed"]:painPoints,
-        ...(details?{"$survey_response_90d8663d-7f88-4cac-9ce5-99bfb6f51eb8":details}:{})
-      });
-      trackEvent("feedback_survey_submitted",{respondent_role:role,pain_point_count:painPoints.length,has_details:Boolean(details)});
-      feedbackForm.hidden=true;
-      $("feedbackComplete").hidden=false;
-      showToast("回答を送信しました。ご協力ありがとうございます","success");
-    }catch(error){
-      console.error("Feedback submission failed",error);
-      showToast("送信できませんでした。時間をおいて再度お試しください","error");
-    }
-  });
-}
-
 defaultItems.forEach(item=>addRow(...item));
   markTouched();calculateAndRender();showToast("初期項目に戻しました","info");
 }
@@ -708,6 +660,54 @@ document.querySelectorAll(".scenario-card input").forEach(input=>{
   input.addEventListener("change",()=>trackEvent("scenario_plan_adjust",{plan:input.closest(".scenario-card").dataset.scenario}));
 });
 $("banquetReserveEnabled").addEventListener("change",()=>{markTouched();$("reserveRateField").hidden=currentMode==="banquet"&&!$("banquetReserveEnabled").checked;calculateAndRender();showToast($("banquetReserveEnabled").checked?"予備費を含めます":"予備費なしに設定しました","info");});
+const feedbackSurvey = {
+  id:"01a26394-fcf0-0000-ad0d-23bc21790a39",
+  iteration:null,
+  questions:[
+    {id:"b0215df9-205d-47c4-aa2d-5aa85e9a453d",question:"あなたの立場に近いものを選んでください。"},
+    {id:"0db361fd-6848-420d-aa60-2c877892f2ed",question:"イベント・食事会・飲み会のお金周りで、特に困ることは何ですか？"},
+    {id:"90d8663d-7f88-4cac-9ce5-99bfb6f51eb8",question:"実際に困った場面や、こんな機能があったら便利という意見を教えてください。"}
+  ]
+};
+const feedbackForm=$("feedbackForm");
+if(feedbackForm){
+  try{posthog.capture("survey shown",{$survey_id:feedbackSurvey.id,$survey_iteration:feedbackSurvey.iteration});}catch(e){console.warn("PostHog survey view capture failed",e);}
+  const noProblem=$("feedbackNoProblem");
+  feedbackForm.querySelectorAll('input[name="painPoints"]').forEach(input=>{
+    input.addEventListener("change",()=>{
+      if(input===noProblem&&input.checked)feedbackForm.querySelectorAll('input[name="painPoints"]').forEach(other=>{if(other!==noProblem)other.checked=false;});
+      else if(input.checked)noProblem.checked=false;
+    });
+  });
+  feedbackForm.addEventListener("submit",event=>{
+    event.preventDefault();
+    const role=feedbackForm.querySelector('input[name="respondentRole"]:checked')?.value||"";
+    const painPoints=[...feedbackForm.querySelectorAll('input[name="painPoints"]:checked')].map(input=>input.value);
+    const details=$("feedbackDetails").value.trim();
+    if(!role||painPoints.length===0){showToast("立場と、困りごとを1つ以上選択してください","error");return;}
+    const submissionId=(crypto&&crypto.randomUUID)?crypto.randomUUID():"eb-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+    try{
+      posthog.capture("survey sent",{
+        $survey_id:feedbackSurvey.id,
+        $survey_iteration:feedbackSurvey.iteration,
+        $survey_submission_id:submissionId,
+        $survey_completed:true,
+        $survey_questions:feedbackSurvey.questions,
+        ["$survey_response_b0215df9-205d-47c4-aa2d-5aa85e9a453d"]:role,
+        ["$survey_response_0db361fd-6848-420d-aa60-2c877892f2ed"]:painPoints,
+        ...(details?{"$survey_response_90d8663d-7f88-4cac-9ce5-99bfb6f51eb8":details}:{})
+      });
+      trackEvent("feedback_survey_submitted",{respondent_role:role,pain_point_count:painPoints.length,has_details:Boolean(details)});
+      feedbackForm.hidden=true;
+      $("feedbackComplete").hidden=false;
+      showToast("回答を送信しました。ご協力ありがとうございます","success");
+    }catch(error){
+      console.error("Feedback submission failed",error);
+      showToast("送信できませんでした。時間をおいて再度お試しください","error");
+    }
+  });
+}
+
 defaultItems.forEach(item=>addRow(...item));
 $("rows").querySelectorAll("tr").forEach(()=>{});
 calculateAndRender();loadShared();touched=false;
