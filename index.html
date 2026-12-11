@@ -11,6 +11,17 @@
   gtag('js', new Date());
   gtag('config', 'G-634GRM1DLX');
 </script>
+<!-- PostHog product analytics -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV=1,window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+" .people (stub)"},o="init capture register register_once unregister unregister_for_session alias identify setPersonProperties setGroupProperties reset get_distinct_id getGroups get_session_id get_session_replay_url stopSessionRecording startSessionRecording sessionRecordingStarted captureException on onFeatureFlags reloadFeatureFlags getFeatureFlag getFeatureFlagPayload isFeatureEnabled getSurveys getActiveMatchingSurveys getSurveysByCode getSurveyResponses optIn optOut has_opted_out_capturing has_opted_in_capturing clear_opt_in_out_capturing debug get_property getSessionId getSessionRecordingProperties".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1}(document,window.posthog||[]);
+posthog.init("phc_uR4ikXDWJzCkrsP3zcV3r7JWKVthFDM35uusy5usCgfa",{
+  api_host:"https://us.i.posthog.com",
+  defaults:"2025-05-24",
+  capture_pageview:true,
+  autocapture:false,
+  disable_session_recording:true
+});
+</script>
 <title>イベント予算計算ツール｜学園祭・新歓 - EventBudget</title>
 <meta name="description" content="イベント・飲み会・打ち上げの費用を入力し、総額・1人あたり負担・予算上限との差を確認。複数プランを比較して共有できる無料ツールです。">
 <meta name="robots" content="index,follow">
@@ -152,6 +163,31 @@ h1,h2,.metric-value,.break-item strong{color:#15364b}
 .hero-note{box-shadow:inset 4px 0 #f2c94c}.mode-tab.active{box-shadow:inset 0 -3px #f2c94c,0 2px 7px rgba(9,103,148,.09)}
 .preset-btn.active,.btn.secondary:focus-visible,.quick-summary .btn{border-color:#e5bd38;box-shadow:0 0 0 2px rgba(242,201,76,.22)}
 .balance-box{border-left:5px solid #f2c94c}.metric:first-child{border-top:3px solid #f2c94c}
+
+/* User feedback form */
+.feedback-card{margin:0 0 18px;padding:20px 22px;border:1px solid #b9e4f4;border-radius:18px;background:linear-gradient(115deg,#eaf8ff 0%,#f8fcff 68%,#fff9df 100%);box-shadow:0 5px 18px rgba(9,103,148,.06)}
+.feedback-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:15px}
+.feedback-kicker{font-size:10px;font-weight:850;letter-spacing:.13em;color:#087eae;margin-bottom:5px}
+.feedback-title{font-size:18px;font-weight:850;letter-spacing:-.025em;color:#15364b}
+.feedback-copy{font-size:12px;line-height:1.65;color:#526f82;margin-top:5px}
+.feedback-tag{flex:0 0 auto;padding:7px 10px;border-radius:999px;border:1px solid #e6c94e;background:#fff8d8;color:#755d12;font-size:11px;font-weight:800}
+.feedback-grid{display:grid;grid-template-columns:1fr 1.35fr;gap:12px}
+.feedback-question{min-width:0;margin:0;padding:13px;border:1px solid #d1e9f4;border-radius:12px;background:rgba(255,255,255,.84)}
+.feedback-question legend{padding:0 4px;font-size:12px;font-weight:800;color:#244d65}
+.feedback-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.feedback-choice{display:flex;align-items:flex-start;gap:7px;padding:8px 9px;border:1px solid #deedf4;border-radius:9px;background:#fff;color:#34586c;font-size:11px;line-height:1.5;cursor:pointer}
+.feedback-choice:has(input:checked){border-color:#e1c13c;background:#fff9df}
+.feedback-choice input{accent-color:#087eae;margin:2px 0 0;flex:0 0 auto}
+.feedback-textarea{width:100%;min-height:76px;resize:vertical;border:1px solid #c4deeb;border-radius:9px;padding:10px 11px;background:#fff;color:#173247;font:inherit;font-size:12px;outline:none}
+.feedback-textarea:focus{border-color:#26a9d8;box-shadow:0 0 0 3px rgba(37,169,215,.13)}
+.feedback-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}
+.feedback-privacy{max-width:720px;margin:0;color:#617b8a;font-size:10px;line-height:1.6}
+.feedback-submit{background:#087eae;border-color:#e5bd38;box-shadow:0 2px 0 #e5bd38;white-space:nowrap}
+.feedback-success{padding:16px;border:1px solid #b9e4f4;border-radius:12px;background:#fff;color:#175c7b}
+.feedback-success strong{display:block;margin-bottom:4px}
+@media(max-width:700px){.feedback-grid{grid-template-columns:1fr}.feedback-bottom{align-items:flex-start;flex-direction:column}.feedback-submit{width:100%}}
+@media(max-width:480px){.feedback-card{padding:16px}.feedback-top{display:block}.feedback-tag{display:inline-block;margin-top:9px}.feedback-options{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -167,6 +203,57 @@ h1,h2,.metric-value,.break-item strong{color:#15364b}
     <div><div class="eyebrow">EVENT COST PLANNER</div><h1>イベント予算を、作る・比べる。</h1><p>費用の内訳から総額・1人あたり負担・予算上限との差まで。イベントや飲み会の予算案をシンプルに作成できます。</p></div>
     <div class="hero-note">ログイン不要・無料で利用できます</div>
   </section>
+
+  <section class="feedback-card no-print" id="feedback" aria-labelledby="feedbackTitle">
+    <div class="feedback-top">
+      <div>
+        <div class="feedback-kicker">HELP US IMPROVE EVENTBUDGET</div>
+        <div class="feedback-title" id="feedbackTitle">幹事の「困った」を、次の改善につなげたい。</div>
+        <p class="feedback-copy">イベント・食事会・飲み会のお金周りで困ったことを教えてください。いただいた声をもとに、必要な機能や使いやすさを改善していきます。</p>
+      </div>
+      <span class="feedback-tag">約1分 · 3問</span>
+    </div>
+    <form id="feedbackForm">
+      <div class="feedback-grid">
+        <fieldset class="feedback-question">
+          <legend>1. あなたの立場に近いものを選んでください。</legend>
+          <div class="feedback-options">
+            <label class="feedback-choice"><input type="radio" name="respondentRole" value="大学生・学生団体" required>大学生・学生団体</label>
+            <label class="feedback-choice"><input type="radio" name="respondentRole" value="会社員・職場の幹事">会社員・職場の幹事</label>
+            <label class="feedback-choice"><input type="radio" name="respondentRole" value="友人・家族の集まり">友人・家族の集まり</label>
+            <label class="feedback-choice"><input type="radio" name="respondentRole" value="その他">その他</label>
+          </div>
+        </fieldset>
+        <fieldset class="feedback-question">
+          <legend>2. お金周りで、特に困ることは何ですか？（複数選択）</legend>
+          <div class="feedback-options" id="feedbackPainOptions">
+            <label class="feedback-choice"><input type="checkbox" name="painPoints" value="会費・参加費の設定">会費・参加費の設定</label>
+            <label class="feedback-choice"><input type="checkbox" name="painPoints" value="参加人数変更への対応">人数変更への対応</label>
+            <label class="feedback-choice"><input type="checkbox" name="painPoints" value="集金・未払いの管理">集金・未払いの管理</label>
+            <label class="feedback-choice"><input type="checkbox" name="painPoints" value="割り勘の公平さ">割り勘の公平さ</label>
+            <label class="feedback-choice"><input type="checkbox" name="painPoints" value="幹事の立替・後日精算">立替・後日精算</label>
+            <label class="feedback-choice"><input type="checkbox" name="painPoints" value="予算不足・余剰金の扱い">予算不足・余剰金</label>
+            <label class="feedback-choice"><input type="checkbox" name="painPoints" value="店・コースと予算の調整">店・コースと予算の調整</label>
+            <label class="feedback-choice"><input type="checkbox" name="painPoints" value="その他">その他</label>
+            <label class="feedback-choice"><input type="checkbox" name="painPoints" value="特に困っていない" id="feedbackNoProblem">特に困っていない</label>
+          </div>
+        </fieldset>
+        <fieldset class="feedback-question">
+          <legend>3. 実際に困った場面や、あったら便利な機能を教えてください。（任意）</legend>
+          <textarea class="feedback-textarea" id="feedbackDetails" maxlength="1000" placeholder="例：人数が直前で変わり、会費を何度も計算し直した。"></textarea>
+        </fieldset>
+      </div>
+      <div class="feedback-bottom">
+        <p class="feedback-privacy">回答はEventBudgetの改善・ニーズ分析に利用します。氏名や連絡先の入力は不要です。回答とサイトの利用状況は、サービス改善のために分析されます。</p>
+        <button class="btn feedback-submit" type="submit">回答して改善に協力する</button>
+      </div>
+    </form>
+    <div class="feedback-success" id="feedbackComplete" role="status" hidden>
+      <strong>ご協力ありがとうございます！</strong>
+      <span>いただいた声を確認し、EventBudgetの改善に活用します。</span>
+    </div>
+  </section>
+
   <div class="mode-tabs no-print"><button class="mode-tab active" id="modeStandard" type="button" onclick="setMode('standard')">通常イベント</button><button class="mode-tab" id="modeBanquet" type="button" onclick="setMode('banquet')">飲み会・宴会</button></div>
   <div class="presets no-print">
     <span class="presets-label">テンプレートから開始</span>
@@ -327,7 +414,7 @@ const defaultItems = [
 ];
 const yen = n => (n < 0 ? "−¥" : "¥") + Math.round(Math.abs(n)).toLocaleString("ja-JP");
 const integer = (v, min=0) => Math.max(min, Math.round(Number(v) || 0));
-function trackEvent(name,params={}){if(typeof gtag==="function")gtag("event",name,params);}
+function trackEvent(name,params={}){if(typeof gtag==="function")gtag("event",name,params);if(window.posthog&&typeof window.posthog.capture==="function")window.posthog.capture(name,params);}
 function showToast(message,type="success"){
   const region=$("toastRegion"),el=document.createElement("div");
   el.className="toast "+type;el.setAttribute("role","status");el.textContent=message;region.appendChild(el);
@@ -367,7 +454,56 @@ function addRow(type="fixed",name="",qty=1,price=0){
 }
 function resetItems(){
   $("rows").innerHTML="";
-  defaultItems.forEach(item=>addRow(...item));
+  
+const feedbackSurvey = {
+  id:"01a26394-fcf0-0000-ad0d-23bc21790a39",
+  iteration:null,
+  questions:[
+    {id:"b0215df9-205d-47c4-aa2d-5aa85e9a453d",question:"あなたの立場に近いものを選んでください。"},
+    {id:"0db361fd-6848-420d-aa60-2c877892f2ed",question:"イベント・食事会・飲み会のお金周りで、特に困ることは何ですか？"},
+    {id:"90d8663d-7f88-4cac-9ce5-99bfb6f51eb8",question:"実際に困った場面や、こんな機能があったら便利という意見を教えてください。"}
+  ]
+};
+const feedbackForm=$("feedbackForm");
+if(feedbackForm){
+  try{posthog.capture("survey shown",{$survey_id:feedbackSurvey.id,$survey_iteration:feedbackSurvey.iteration});}catch(e){console.warn("PostHog survey view capture failed",e);}
+  const noProblem=$("feedbackNoProblem");
+  feedbackForm.querySelectorAll('input[name="painPoints"]').forEach(input=>{
+    input.addEventListener("change",()=>{
+      if(input===noProblem&&input.checked)feedbackForm.querySelectorAll('input[name="painPoints"]').forEach(other=>{if(other!==noProblem)other.checked=false;});
+      else if(input.checked)noProblem.checked=false;
+    });
+  });
+  feedbackForm.addEventListener("submit",event=>{
+    event.preventDefault();
+    const role=feedbackForm.querySelector('input[name="respondentRole"]:checked')?.value||"";
+    const painPoints=[...feedbackForm.querySelectorAll('input[name="painPoints"]:checked')].map(input=>input.value);
+    const details=$("feedbackDetails").value.trim();
+    if(!role||painPoints.length===0){showToast("立場と、困りごとを1つ以上選択してください","error");return;}
+    const submissionId=(crypto&&crypto.randomUUID)?crypto.randomUUID():"eb-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2);
+    try{
+      posthog.capture("survey sent",{
+        $survey_id:feedbackSurvey.id,
+        $survey_iteration:feedbackSurvey.iteration,
+        $survey_submission_id:submissionId,
+        $survey_completed:true,
+        $survey_questions:feedbackSurvey.questions,
+        ["$survey_response_b0215df9-205d-47c4-aa2d-5aa85e9a453d"]:role,
+        ["$survey_response_0db361fd-6848-420d-aa60-2c877892f2ed"]:painPoints,
+        ...(details?{"$survey_response_90d8663d-7f88-4cac-9ce5-99bfb6f51eb8":details}:{})
+      });
+      trackEvent("feedback_survey_submitted",{respondent_role:role,pain_point_count:painPoints.length,has_details:Boolean(details)});
+      feedbackForm.hidden=true;
+      $("feedbackComplete").hidden=false;
+      showToast("回答を送信しました。ご協力ありがとうございます","success");
+    }catch(error){
+      console.error("Feedback submission failed",error);
+      showToast("送信できませんでした。時間をおいて再度お試しください","error");
+    }
+  });
+}
+
+defaultItems.forEach(item=>addRow(...item));
   markTouched();calculateAndRender();showToast("初期項目に戻しました","info");
 }
 const presets={
