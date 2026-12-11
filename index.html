@@ -164,6 +164,18 @@ h1,h2,.metric-value,.break-item strong{color:#15364b}
 .preset-btn.active,.btn.secondary:focus-visible,.quick-summary .btn{border-color:#e5bd38;box-shadow:0 0 0 2px rgba(242,201,76,.22)}
 .balance-box{border-left:5px solid #f2c94c}.metric:first-child{border-top:3px solid #f2c94c}
 
+/* Feedback-driven improvement log */
+.improvement-card{margin-top:18px;background:linear-gradient(135deg,#fff 0%,#f1faff 75%,#fff9df 100%)}
+.improvement-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:16px}
+.improvement-heading h2{font-size:18px}
+.improvement-list{display:grid;gap:10px}
+.improvement-item{display:flex;align-items:flex-start;gap:12px;padding:13px;border:1px solid #d2e8f2;border-radius:12px;background:rgba(255,255,255,.86)}
+.improvement-item strong{font-size:13px;color:#20475e}
+.improvement-item p{font-size:12px;line-height:1.65;color:#5a7484;margin:4px 0 0}
+.improvement-status{flex:0 0 auto;min-width:76px;text-align:center;padding:5px 8px;border-radius:999px;background:#fff5c9;border:1px solid #e8ce55;color:#705a10;font-size:10px;font-weight:800}
+.improvement-status.planned{background:#eaf7ff;border-color:#c7e6f4;color:#24749a}
+@media(max-width:600px){.improvement-heading{display:block}.improvement-heading .btn{display:inline-block;margin-top:10px}.improvement-item{gap:8px}.improvement-status{min-width:68px}}
+
 /* User feedback form */
 .feedback-card{margin:0 0 18px;padding:20px 22px;border:1px solid #b9e4f4;border-radius:18px;background:linear-gradient(115deg,#eaf8ff 0%,#f8fcff 68%,#fff9df 100%);box-shadow:0 5px 18px rgba(9,103,148,.06)}
 .feedback-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:15px}
@@ -195,7 +207,7 @@ h1,h2,.metric-value,.break-item strong{color:#15364b}
 <header class="site-header no-print">
   <div class="header-inner">
     <a class="brand" href="./" style="text-decoration:none"><span class="brand-mark">E</span><span>EventBudget</span></a>
-    <nav class="nav"><a href="#planner">予算を作る</a><a href="#compare">プラン比較</a><a href="./guide.html">使い方ガイド</a></nav>
+    <nav class="nav"><a href="#planner">予算を作る</a><a href="#compare">プラン比較</a><a href="#improvementLog">改善の歩み</a><a href="./guide.html">使い方ガイド</a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -400,6 +412,18 @@ h1,h2,.metric-value,.break-item strong{color:#15364b}
     <ul><li>新歓・歓迎会の飲食費や会場費の見積もり</li><li>学園祭・文化祭の参加人数別の費用見積もり</li><li>サークルイベントの予算上限と1人あたり負担の確認</li><li>予算案のURL共有・CSV出力・印刷</li></ul>
     <p>正式な会計・集金・立替精算を行うシステムではありません。団体の会計規程や承認手順に沿って、予算案の検討に利用してください。</p>
     <p><a href="./guide.html">イベント予算の立て方・予備費と精算ルールのガイド</a></p>
+  </section>
+  <section class="card improvement-card" id="improvementLog" aria-labelledby="improvementTitle">
+    <div class="improvement-heading">
+      <div><div class="feedback-kicker">BUILT WITH YOUR FEEDBACK</div><h2 id="improvementTitle">皆さんの声から、少しずつ改善していきます</h2>
+      <p class="subtext">EventBudgetの方向性や機能は、実際に使う方の声を参考に検討します。ご意見が改善の優先順位を決める大切な手がかりになります。</p></div>
+      <a class="btn secondary small" href="#feedback">意見を送る</a>
+    </div>
+    <div class="improvement-list">
+      <article class="improvement-item current"><span class="improvement-status">募集中</span><div><strong>利用者の困りごと・要望を募集</strong><p>イベントや食事会、飲み会のお金周りで感じている課題を集めています。</p></div></article>
+      <article class="improvement-item"><span class="improvement-status planned">次の段階</span><div><strong>回答を整理し、改善テーマを検討</strong><p>寄せられた意見を分類し、必要性や利用場面を踏まえて優先順位を考えます。</p></div></article>
+      <article class="improvement-item"><span class="improvement-status planned">随時更新</span><div><strong>改善内容・追加機能をお知らせ</strong><p>実際に反映した変更が出たら、この欄で内容を紹介します。</p></div></article>
+    </div>
   </section>
   <footer>EventBudget · 無料イベント予算計算ツール · <a href="./guide.html">イベント予算の立て方ガイド</a></footer>
 </main>
